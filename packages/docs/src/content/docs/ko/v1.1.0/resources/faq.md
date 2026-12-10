@@ -31,7 +31,7 @@ slug: ko/v1.1.0/resources/faq
       "name": "StAX-XML은 무엇인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "StAX-XML은 Node.js, Bun, Deno, browser, edge runtime에서 동작하는 pure JavaScript pull-style XML parser와 writer입니다."
+        "text": "StAX-XML은 Node.js, Bun, browser, edge runtime에서 동작하는 pure JavaScript pull-style XML parser와 writer입니다."
       }
     },
     {
@@ -39,7 +39,7 @@ slug: ko/v1.1.0/resources/faq
       "name": "어떤 reader를 사용해야 하나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Stable XML event object가 필요하면 EventReader 또는 EventReaderSync를 사용하세요. 낮은 allocation의 current-token 순회에는 StreamReader 또는 StreamReaderSync를 사용하세요."
+        "text": "Stable XML event object가 필요하면 EventReader 또는 EventReaderSync를 사용하세요. 할당을 줄인 current-token 순회에는 StreamReader 또는 StreamReaderSync를 사용하세요."
       }
     },
     {
@@ -59,7 +59,7 @@ slug: ko/v1.1.0/resources/faq
 ### StAX-XML은 무엇인가요?
 
 StAX-XML은 JavaScript/TypeScript용 pure JavaScript pull-style XML parser와
-writer입니다. Node.js, Bun, Deno, browser, edge runtime을 지원하며 native
+writer입니다. Node.js, Bun, browser, edge runtime을 지원하며 native
 addon, Wasm parser module, backend selection mode를 사용하지 않습니다.
 
 ### 어떤 reader부터 시작해야 하나요?
@@ -96,7 +96,7 @@ JavaScript 문자열, attribute, event object, converter output object를 반환
 
 ### Unknown XML은 어떻게 파싱하나요?
 
-고정 schema가 없을 때는 tree/object helper를 사용하세요.
+고정 schema가 없을 때는 event reader를 사용하세요.
 
 ```ts
 import { EventReaderSync, XmlEventType } from 'stax-xml';

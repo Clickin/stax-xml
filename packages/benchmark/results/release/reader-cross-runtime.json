@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-19T07:35:05.785Z",
+  "generatedAt": "2026-12-10T10:29:37.776Z",
   "fixture": {
     "path": "/Users/senghyunjo/github/stax-xml/packages/benchmark/test-data/runtime-comparison-16mib.xml",
     "sizeBytes": 16777038,
@@ -10,10 +10,10 @@
     "runs": 3
   },
   "environment": {
-    "node": "v26.5.0",
-    "java": "25.0.2",
+    "node": "v26.15.0",
+    "java": "25.0.5",
     "woodstox": "6.7.0",
-    "rust": "1.95.0",
+    "rust": "1.98.1",
     "quickXml": "0.40.1"
   },
   "cases": {
@@ -21,60 +21,60 @@
       {
         "events": 967965,
         "checksum": 36104832,
-        "seconds": 0.16420679199999996,
-        "throughputMiBs": 97.43707949651488
+        "seconds": 0.15069983299999967,
+        "throughputMiBs": 106.17019227865843
       },
       {
         "events": 967965,
         "checksum": 36104832,
-        "seconds": 0.16388925000000018,
-        "throughputMiBs": 97.62586774893205
+        "seconds": 0.14598220899999978,
+        "throughputMiBs": 109.60123398305134
       },
       {
         "events": 967965,
         "checksum": 36104832,
-        "seconds": 0.16890737500000022,
-        "throughputMiBs": 94.72546859467597
+        "seconds": 0.15223499999999968,
+        "throughputMiBs": 105.09955165350749
       }
     ],
     "woodstox": [
       {
         "events": 967965,
         "checksum": 36104832,
-        "seconds": 0.055216333,
-        "throughputMiBs": 289.76625894319494
+        "seconds": 0.063092792,
+        "throughputMiBs": 253.59204655219062
       },
       {
         "events": 967965,
         "checksum": 36104832,
-        "seconds": 0.059908917,
-        "throughputMiBs": 267.069261925928
+        "seconds": 0.050859125,
+        "throughputMiBs": 314.5911426115113
       },
       {
         "events": 967965,
         "checksum": 36104832,
-        "seconds": 0.056252,
-        "throughputMiBs": 284.43131348168384
+        "seconds": 0.046902958,
+        "throughputMiBs": 341.1262514822984
       }
     ],
     "quick-xml": [
       {
         "events": 967965,
         "checksum": 36104832,
-        "seconds": 0.033022125,
-        "throughputMiBs": 484.5184931609241
+        "seconds": 0.029950875,
+        "throughputMiBs": 534.2024313470534
       },
       {
         "events": 967965,
         "checksum": 36104832,
-        "seconds": 0.026773792,
-        "throughputMiBs": 597.592983689859
+        "seconds": 0.028309542,
+        "throughputMiBs": 565.174464707754
       },
       {
         "events": 967965,
         "checksum": 36104832,
-        "seconds": 0.026483417,
-        "throughputMiBs": 604.1452372241724
+        "seconds": 0.028065583,
+        "throughputMiBs": 570.0872219889991
       }
     ]
   }

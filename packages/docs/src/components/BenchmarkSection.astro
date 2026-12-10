@@ -152,15 +152,24 @@ const parserSurfaces: Array<[BenchmarkLabel, string, string]> = [
 ];
 
 function parserRows(suiteId: string): TableModel {
-  const cases = summary.suites[suiteId]?.cases ?? [];
+  const suite = summary.suites[suiteId];
+  const cases = suite?.cases ?? [];
+  // Snapshots from v1.2 on record the fixture size, which gives a MiB/s column;
+  // older snapshots keep their original columns.
+  const fixtureBytes: number | undefined = suite?.context?.fixtureBytes;
+  const throughput = (avgNs: number) =>
+    `${formatNumber(fixtureBytes! / 1024 ** 2 / (avgNs / 1e9), 2)} MiB/s`;
   return {
-    headers: ['Surface', 'Average Time', 'Operations/sec', 'Heap', 'Notes'],
+    headers: fixtureBytes
+      ? ['Surface', 'Average Time', 'Throughput', 'Operations/sec', 'Heap', 'Notes']
+      : ['Surface', 'Average Time', 'Operations/sec', 'Heap', 'Notes'],
     rows: parserSurfaces.flatMap(([label, display, note]) => {
       const labels = Array.isArray(label) ? label : [label];
       const stats = cases.find((entry: any) => labels.includes(entry.label));
-      return stats
-        ? [[display, formatDurationNs(stats.avgNs), formatOps(stats.avgNs), formatMemory(stats.heapAvgBytes), note]]
-        : [];
+      if (!stats) return [];
+      return fixtureBytes
+        ? [[display, formatDurationNs(stats.avgNs), throughput(stats.avgNs), formatOps(stats.avgNs), formatMemory(stats.heapAvgBytes), note]]
+        : [[display, formatDurationNs(stats.avgNs), formatOps(stats.avgNs), formatMemory(stats.heapAvgBytes), note]];
     }),
   };
 }

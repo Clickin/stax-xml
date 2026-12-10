@@ -78,26 +78,26 @@ The converter bundle (`https://cdn.jsdelivr.net/npm/stax-xml@latest/dist/convert
 
 ### Performance
 
-Numbers from the v1.1.0 release benchmark (Node 26.5.0, Apple M4). See [Benchmarks](https://clickin.github.io/stax-xml/resources/benchmarks/) for the full tables and methodology.
+Numbers from the v1.2.0 release benchmark (Node 26.15.0, Apple M4). See [Benchmarks](https://clickin.github.io/stax-xml/resources/benchmarks/) for the full tables and methodology.
 
 **Node XML libraries:** parse a 13 MiB file (`midsize.xml`) into the same JavaScript object array. Outputs are verified to match before timing.
 
-| Library | API | Avg time | Heap |
-| --- | --- | ---: | ---: |
-| stax-xml | Converter API | 113.8 ms | 11.8 MiB |
-| stax-xml | `StreamReaderSync` | 115.8 ms | 17.8 MiB |
-| stax-xml | `EventReaderSync` | 124.7 ms | 8.4 MiB |
-| txml | `parse` | 91.5 ms | 126.8 MiB |
-| xml2js | `parseString` | 463.2 ms | 105.5 MiB |
-| fast-xml-parser | `XMLParser` | 542.0 ms | 135.3 MiB |
+| Library | API | Avg time | Throughput | Heap |
+| --- | --- | ---: | ---: | ---: |
+| stax-xml | Converter API | 90.3 ms | 143.5 MiB/s | 12.4 MiB |
+| stax-xml | `StreamReaderSync` | 91.6 ms | 141.5 MiB/s | 17.7 MiB |
+| stax-xml | `EventReaderSync` | 113.7 ms | 114.0 MiB/s | 11.8 MiB |
+| txml | `parse` | 92.9 ms | 139.5 MiB/s | 126.9 MiB |
+| xml2js | `parseString` | 453.4 ms | 28.6 MiB/s | 93.6 MiB |
+| fast-xml-parser | `XMLParser` | 489.8 ms | 26.5 MiB/s | 135.1 MiB |
 
 **Across languages:** the reader parses a 16 MiB UTF-8 file and materializes every element name, text, and attribute. The writer emits the same 10.3 MiB compact XML to a file. Both include file I/O.
 
 | Library | Language | Reader (16 MiB) | Writer (10.3 MiB) |
 | --- | --- | ---: | ---: |
-| stax-xml | JavaScript (Node 26.5.0) | 97.4 MiB/s | 149.1 MiB/s |
-| Woodstox 6.7.0 | Java 25 | 284.4 MiB/s | 106.5 MiB/s |
-| quick-xml 0.40.1 | Rust 1.95 | 597.6 MiB/s | 185.9 MiB/s |
+| stax-xml | JavaScript (Node 26.15.0) | 106.2 MiB/s | 254.5 MiB/s |
+| Woodstox 6.7.0 | Java 25 | 314.6 MiB/s | 130.5 MiB/s |
+| quick-xml 0.40.1 | Rust 1.98 | 565.2 MiB/s | 350.5 MiB/s |
 
 Woodstox and quick-xml produce JVM and Rust values rather than JavaScript values. Their rows are included for reference.
 
@@ -189,26 +189,26 @@ jsDelivr 컨버터 번들(`https://cdn.jsdelivr.net/npm/stax-xml@latest/dist/con
 
 ### 성능
 
-v1.1.0 릴리스 기준 벤치마크입니다(Node 26.5.0, Apple M4). 전체 결과와 측정 조건은 [벤치마크 문서](https://clickin.github.io/stax-xml/ko/resources/benchmarks/)에서 볼 수 있습니다.
+v1.2.0 릴리스 기준 벤치마크입니다(Node 26.15.0, Apple M4). 전체 결과와 측정 조건은 [벤치마크 문서](https://clickin.github.io/stax-xml/ko/resources/benchmarks/)에서 볼 수 있습니다.
 
 **Node XML 라이브러리 비교:** 13 MiB 파일(`midsize.xml`)을 동일한 JS 객체 배열로 파싱한 결과입니다. 측정 전에 모든 라이브러리의 출력이 일치하는지 확인했습니다.
 
-| 라이브러리 | API | 평균 시간 | 힙 |
-| --- | --- | ---: | ---: |
-| stax-xml | Converter API | 113.8 ms | 11.8 MiB |
-| stax-xml | `StreamReaderSync` | 115.8 ms | 17.8 MiB |
-| stax-xml | `EventReaderSync` | 124.7 ms | 8.4 MiB |
-| txml | `parse` | 91.5 ms | 126.8 MiB |
-| xml2js | `parseString` | 463.2 ms | 105.5 MiB |
-| fast-xml-parser | `XMLParser` | 542.0 ms | 135.3 MiB |
+| 라이브러리 | API | 평균 시간 | 처리량 | 힙 |
+| --- | --- | ---: | ---: | ---: |
+| stax-xml | Converter API | 90.3 ms | 143.5 MiB/s | 12.4 MiB |
+| stax-xml | `StreamReaderSync` | 91.6 ms | 141.5 MiB/s | 17.7 MiB |
+| stax-xml | `EventReaderSync` | 113.7 ms | 114.0 MiB/s | 11.8 MiB |
+| txml | `parse` | 92.9 ms | 139.5 MiB/s | 126.9 MiB |
+| xml2js | `parseString` | 453.4 ms | 28.6 MiB/s | 93.6 MiB |
+| fast-xml-parser | `XMLParser` | 489.8 ms | 26.5 MiB/s | 135.1 MiB |
 
 **언어별 비교:** 리더는 16 MiB UTF-8 파일을 읽어 모든 요소 이름·텍스트·속성을 꺼내는 작업, 라이터는 10.3 MiB compact XML을 파일로 쓰는 작업이며 모두 파일 I/O를 포함합니다.
 
 | 라이브러리 | 언어 | 리더 (16 MiB) | 라이터 (10.3 MiB) |
 | --- | --- | ---: | ---: |
-| stax-xml | JavaScript (Node 26.5.0) | 97.4 MiB/s | 149.1 MiB/s |
-| Woodstox 6.7.0 | Java 25 | 284.4 MiB/s | 106.5 MiB/s |
-| quick-xml 0.40.1 | Rust 1.95 | 597.6 MiB/s | 185.9 MiB/s |
+| stax-xml | JavaScript (Node 26.15.0) | 106.2 MiB/s | 254.5 MiB/s |
+| Woodstox 6.7.0 | Java 25 | 314.6 MiB/s | 130.5 MiB/s |
+| quick-xml 0.40.1 | Rust 1.98 | 565.2 MiB/s | 350.5 MiB/s |
 
 Woodstox와 quick-xml은 JS 값이 아니라 각각 JVM과 Rust 값을 생성하므로 참고용으로만 실었습니다.
 

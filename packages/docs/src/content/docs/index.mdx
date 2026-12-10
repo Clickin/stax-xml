@@ -33,7 +33,17 @@ hero:
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
 
-## New in v1.1: Read → Modify → Write
+## New in v1.2: Faster Hot Paths
+
+v1.2 speeds up the existing APIs without changing them. Writers validate and
+escape text in one pass and skip namespace planning for plain elements. Readers
+scan names with an ASCII table and scan long text spans natively. The converter
+reads attributes directly from cursor and event input. Release numbers, including
+parser throughput in MiB/s, are on the benchmarks page.
+
+[See v1.2 benchmarks →](/stax-xml/resources/benchmarks/)
+
+## v1.1: Read → Modify → Write
 
 `writeEvent()` connects `EventReader` and `EventReaderSync` directly to every
 writer. XML declaration metadata, namespace declarations, attributes, and

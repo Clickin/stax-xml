@@ -1,0 +1,162 @@
+{
+  "generatedAt": "2026-12-10T10:31:46.205Z",
+  "objective": "stream-reader-large-shape",
+  "contract": "generated-byte-chunk-full-string",
+  "packageVersion": "1.2.0",
+  "runtime": {
+    "id": "node",
+    "version": "26.15.0",
+    "v8": "14.6.202.34-node.58",
+    "platform": "darwin-arm64"
+  },
+  "fixture": {
+    "generated": true,
+    "shape": "repeated-person",
+    "rowXml": "<person id=\"123\"><name>Jane Doe</name><age>42</age></person>",
+    "rowBytes": 60,
+    "rowCycleSize": 1,
+    "minRowBytes": 60,
+    "maxRowBytes": 60,
+    "averageRowBytes": 60,
+    "targetBytes": 4294967296,
+    "actualBytes": 4294967340,
+    "sizeGiB": 4.000000040978193
+  },
+  "options": {
+    "warmups": 0,
+    "runs": 3,
+    "style": "iterable-cursor",
+    "boundedRssMiB": 512
+  },
+  "allocationSampling": {
+    "enabled": false,
+    "samplingInterval": 65536,
+    "rawArtifacts": {
+      "outputDir": "/Users/senghyunjo/github/stax-xml/packages/benchmark/results/v8-allocation/stream-reader-large-shape",
+      "committed": false,
+      "profiles": []
+    },
+    "note": "Disabled for this run."
+  },
+  "parity": {
+    "status": "ok",
+    "events": 572662314,
+    "checksum": 659690454
+  },
+  "results": [
+    {
+      "style": "iterable-cursor",
+      "events": 572662314,
+      "checksum": 659690454,
+      "materialization": {
+        "stringFieldReads": 715827890,
+        "nameStringReads": 429496734,
+        "textStringReads": 143165578,
+        "attrNameStringReads": 71582789,
+        "attrValueStringReads": 71582789,
+        "rawSpanMaterializations": 0,
+        "rawNameSpanMaterializations": 0,
+        "rawTextSpanMaterializations": 0,
+        "rawAttrNameSpanMaterializations": 0,
+        "rawAttrValueSpanMaterializations": 0,
+        "rawNameCacheHits": 0,
+        "rawNameCacheMisses": 0,
+        "implicitAttrValueReads": 0,
+        "eventObjects": 0
+      },
+      "avgMs": 42668.58349966667,
+      "minMs": 41981.247833,
+      "maxMs": 43308.282791000005,
+      "avgMiBs": 95.99568830293296,
+      "mibPerSec": 95.99568830293296,
+      "fullStringParity": true,
+      "contractScope": "full-string-materialization",
+      "sourceMode": "generated-sync-iterable-byte-chunks",
+      "boundedMemory": true,
+      "memory": {
+        "heapUsedBaselineBytes": 4691304,
+        "heapUsedDeltaBytes": 31224152,
+        "rssBaselineBytes": 58867712,
+        "rssDeltaBytes": 81772544,
+        "avgRssDeltaBytes": 27241130.666666668,
+        "avgHeapUsedDeltaBytes": 26161664,
+        "avgHeapTotalDeltaBytes": 22282240,
+        "avgExternalDeltaBytes": 43690.666666666664,
+        "avgArrayBuffersDeltaBytes": 131072,
+        "maxRssBytes": 140640256,
+        "maxHeapUsedBytes": 35915456,
+        "samples": [
+          {
+            "before": {
+              "rssBytes": 58900480,
+              "heapUsedBytes": 4688568,
+              "heapTotalBytes": 6438912,
+              "externalBytes": 2196698,
+              "arrayBuffersBytes": 138351
+            },
+            "after": {
+              "rssBytes": 139657216,
+              "heapUsedBytes": 35915456,
+              "heapTotalBytes": 73285632,
+              "externalBytes": 2327770,
+              "arrayBuffersBytes": 269423
+            },
+            "delta": {
+              "rssBytes": 80756736,
+              "heapUsedBytes": 31226888,
+              "heapTotalBytes": 66846720,
+              "externalBytes": 131072,
+              "arrayBuffersBytes": 131072
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 139657216,
+              "heapUsedBytes": 4921704,
+              "heapTotalBytes": 73285632,
+              "externalBytes": 2327770,
+              "arrayBuffersBytes": 138351
+            },
+            "after": {
+              "rssBytes": 140099584,
+              "heapUsedBytes": 29846656,
+              "heapTotalBytes": 73285632,
+              "externalBytes": 2327770,
+              "arrayBuffersBytes": 269423
+            },
+            "delta": {
+              "rssBytes": 442368,
+              "heapUsedBytes": 24924952,
+              "heapTotalBytes": 0,
+              "externalBytes": 0,
+              "arrayBuffersBytes": 131072
+            }
+          },
+          {
+            "before": {
+              "rssBytes": 140115968,
+              "heapUsedBytes": 4922048,
+              "heapTotalBytes": 73285632,
+              "externalBytes": 2327770,
+              "arrayBuffersBytes": 138351
+            },
+            "after": {
+              "rssBytes": 140640256,
+              "heapUsedBytes": 27255200,
+              "heapTotalBytes": 73285632,
+              "externalBytes": 2327770,
+              "arrayBuffersBytes": 269423
+            },
+            "delta": {
+              "rssBytes": 524288,
+              "heapUsedBytes": 22333152,
+              "heapTotalBytes": 0,
+              "externalBytes": 0,
+              "arrayBuffersBytes": 131072
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

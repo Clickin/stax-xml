@@ -1,0 +1,65 @@
+{
+  "label": "converter-compiled-batch-plan",
+  "fixture": {
+    "source": "buffer",
+    "actualBytes": 16777305,
+    "sizeGiB": 0.01562508288770914
+  },
+  "variants": {
+    "manual-cursor-reader-sync": {
+      "id": "manual-cursor-reader-sync",
+      "family": "converter",
+      "implementation": "manual StreamReaderSync object projection",
+      "contractScope": "catalog-records",
+      "fullStringParity": true,
+      "eventCountKind": "parsed-elements",
+      "avgMs": 143.62895859999998,
+      "minMs": 134.87420899999995,
+      "maxMs": 154.07499999999993,
+      "mibPerSec": 111.3987390354452,
+      "eventCount": 139458,
+      "checksum": -1845341048,
+      "samplesMs": [
+        154.07499999999993,
+        134.87420899999995,
+        140.63225,
+        152.93891700000006,
+        135.624417
+      ],
+      "memory": {
+        "avgHeapUsedDeltaBytes": 56348475.2,
+        "avgRssDeltaBytes": 3561881.6
+      }
+    },
+    "converter-auto-compiled-batch-plan": {
+      "id": "converter-auto-compiled-batch-plan",
+      "family": "converter",
+      "implementation": "converter parseSync (IR JIT)",
+      "contractScope": "catalog-records",
+      "fullStringParity": true,
+      "eventCountKind": "parsed-elements",
+      "avgMs": 180.69095819999993,
+      "minMs": 178.07725000000005,
+      "maxMs": 183.0291659999998,
+      "mibPerSec": 88.54944949322963,
+      "eventCount": 139458,
+      "checksum": -1845341048,
+      "samplesMs": [
+        179.3745829999998,
+        182.6562080000001,
+        178.07725000000005,
+        183.0291659999998,
+        180.3175839999999
+      ],
+      "memory": {
+        "avgHeapUsedDeltaBytes": 71225414.4,
+        "avgRssDeltaBytes": 3673292.8
+      }
+    }
+  },
+  "metadata": {
+    "nodeVersion": "26.15.0",
+    "v8Version": "14.6.202.34-node.58",
+    "collectedAt": "2026-12-10T10:31:50.627Z"
+  }
+}

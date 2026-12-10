@@ -13,22 +13,22 @@
       "contractScope": "catalog-records",
       "fullStringParity": true,
       "eventCountKind": "parsed-elements",
-      "avgMs": 147.49399179999998,
-      "minMs": 138.71920799999998,
-      "maxMs": 160.53416700000002,
-      "mibPerSec": 108.47957046758947,
+      "avgMs": 143.62895859999998,
+      "minMs": 134.87420899999995,
+      "maxMs": 154.07499999999993,
+      "mibPerSec": 111.3987390354452,
       "eventCount": 139458,
       "checksum": -1845341048,
       "samplesMs": [
-        160.53416700000002,
-        155.66937500000006,
-        138.71920799999998,
-        141.8432089999999,
-        140.70399999999995
+        154.07499999999993,
+        134.87420899999995,
+        140.63225,
+        152.93891700000006,
+        135.624417
       ],
       "memory": {
-        "avgHeapUsedDeltaBytes": 60486628.8,
-        "avgRssDeltaBytes": 3506176
+        "avgHeapUsedDeltaBytes": 56348475.2,
+        "avgRssDeltaBytes": 3561881.6
       }
     },
     "converter-auto-compiled-batch-plan": {
@@ -38,28 +38,28 @@
       "contractScope": "catalog-records",
       "fullStringParity": true,
       "eventCountKind": "parsed-elements",
-      "avgMs": 184.21025020000002,
-      "minMs": 179.2734579999999,
-      "maxMs": 188.84937499999978,
-      "mibPerSec": 86.8577338103749,
+      "avgMs": 180.69095819999993,
+      "minMs": 178.07725000000005,
+      "maxMs": 183.0291659999998,
+      "mibPerSec": 88.54944949322963,
       "eventCount": 139458,
       "checksum": -1845341048,
       "samplesMs": [
-        183.752792,
-        179.2734579999999,
-        185.10158400000023,
-        184.0740420000002,
-        188.84937499999978
+        179.3745829999998,
+        182.6562080000001,
+        178.07725000000005,
+        183.0291659999998,
+        180.3175839999999
       ],
       "memory": {
-        "avgHeapUsedDeltaBytes": 63786134.4,
-        "avgRssDeltaBytes": 3686400
+        "avgHeapUsedDeltaBytes": 71225414.4,
+        "avgRssDeltaBytes": 3673292.8
       }
     }
   },
   "metadata": {
-    "nodeVersion": "26.5.0",
-    "v8Version": "14.6.202.34-node.24",
-    "collectedAt": "2026-07-19T07:37:29.869Z"
+    "nodeVersion": "26.15.0",
+    "v8Version": "14.6.202.34-node.58",
+    "collectedAt": "2026-12-10T10:31:50.627Z"
   }
 }

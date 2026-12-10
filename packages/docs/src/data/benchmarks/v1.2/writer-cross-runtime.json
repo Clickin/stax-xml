@@ -1,0 +1,81 @@
+{
+  "generatedAt": "2026-12-10T10:32:19.987Z",
+  "workload": {
+    "records": 12798,
+    "outputBytes": 10775015,
+    "compact": true,
+    "generator": "writer-cross-runtime.mjs"
+  },
+  "environment": {
+    "node": "v26.15.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M4",
+    "java": "25.0.5",
+    "woodstox": "6.7.0",
+    "rust": "1.98.1",
+    "quickXml": "0.40.1"
+  },
+  "cases": {
+    "stax-xml": [
+      {
+        "records": 12798,
+        "bytes": 10775015,
+        "seconds": 0.044828666999999996,
+        "throughputMiBs": 229.22508635806838
+      },
+      {
+        "records": 12798,
+        "bytes": 10775015,
+        "seconds": 0.040380042000000005,
+        "throughputMiBs": 254.47856305825755
+      },
+      {
+        "records": 12798,
+        "bytes": 10775015,
+        "seconds": 0.04008316699999999,
+        "throughputMiBs": 256.36335233670764
+      }
+    ],
+    "woodstox": [
+      {
+        "records": 12798,
+        "bytes": 10775015,
+        "seconds": 0.0806005,
+        "throughputMiBs": 127.491207
+      },
+      {
+        "records": 12798,
+        "bytes": 10775015,
+        "seconds": 0.077061375,
+        "throughputMiBs": 133.346376
+      },
+      {
+        "records": 12798,
+        "bytes": 10775015,
+        "seconds": 0.078732083,
+        "throughputMiBs": 130.516743
+      }
+    ],
+    "quick-xml": [
+      {
+        "records": 12798,
+        "bytes": 10775015,
+        "seconds": 0.029315166,
+        "throughputMiBs": 350.530339
+      },
+      {
+        "records": 12798,
+        "bytes": 10775015,
+        "seconds": 0.031578875,
+        "throughputMiBs": 325.402823
+      },
+      {
+        "records": 12798,
+        "bytes": 10775015,
+        "seconds": 0.026872917,
+        "throughputMiBs": 382.387035
+      }
+    ]
+  }
+}

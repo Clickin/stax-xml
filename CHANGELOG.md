@@ -5,6 +5,34 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-10
+
+### Changed
+
+- Writers: plain `writeStartElement()` calls skip namespace and attribute
+  planning, character validation and entity escaping run in one pass, and
+  element and attribute names are checked against an ASCII table first.
+- Async `Writer`: small writes are buffered without an extra async frame;
+  validation errors are still returned as rejected promises.
+- Converter writes reuse nested write options per array and classify object
+  fields in one pass.
+- Readers: start-tag and attribute names are scanned with an ASCII table, text
+  scanning stops at the next `<`, predefined entities and character references
+  are validated without allocation, and text spans of 128 characters or more
+  are scanned with a native character-class search.
+- `StreamReaderSync` and `StreamReader` attribute name, prefix, and namespace
+  accessors no longer build the full attribute object.
+- Converter reads look up attributes directly in event attribute maps and scan
+  elements with up to eight attributes without building a lookup cache.
+- Release benchmarks: parser fixture tables report throughput in MiB/s.
+
+### Fixed
+
+- Async `Writer` no longer becomes quadratic when one large multibyte string
+  is written with `enableAutoFlush: false`.
+- Converter parsing from an event iterable no longer resolves
+  `Object.prototype` members (for example `./@toString`) as attribute values.
+
 ## [1.1.3] - 2026-11-16
 
 ### Fixed

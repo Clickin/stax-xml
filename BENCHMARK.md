@@ -1,15 +1,15 @@
 # StAX-XML Benchmarks
 
-Generated: 2026-07-19T09:30:01.566Z
-Run ID: 2026-07-19T09-30-01-566Z
+Generated: 2026-12-10T10:32:20.390Z
+Run ID: 2026-12-10T10-32-20-389Z
 
 The core release tables measure public pure JavaScript surfaces. Explicit cross-language reader and writer sections compare equivalent public pull APIs and real file sinks without changing that core contract.
 
 ## Environment
 
-- Runtime: Node 26.5.0 (arm64-darwin)
+- Runtime: Node 26.15.0 (arm64-darwin)
 - CPU: Apple M4 (~2.40 GHz)
-- Package manager: pnpm@11.12.0
+- Package manager: pnpm@11.13.1
 
 ## Parser Fixture Series
 
@@ -17,89 +17,85 @@ Every row parses the same XML and returns the same canonical JavaScript record a
 
 ### 2 KiB
 
-| Library | Average | MB/s | Ops/sec | Heap |
+| Library | Average | MiB/s | Ops/sec | Heap |
 | --- | --- | --- | --- | --- |
-| stax-xml EventReaderSync (JS object) | 180.46 us | 8.64 MB/s | 5,542 ops/sec | 68.0 KiB |
-| stax-xml StreamReaderSync (JS object) | 160.27 us | 9.73 MB/s | 6,239 ops/sec | 34.5 KiB |
-| stax-xml Converter API (JS object) | 198.77 us | 7.85 MB/s | 5,031 ops/sec | 48.9 KiB |
-| fast-xml-parser XMLParser (JS object) | 246.27 us | 6.33 MB/s | 4,061 ops/sec | 201.9 KiB |
-| txml parse (JS object) | 7.48 us | 208.59 MB/s | 133,710 ops/sec | 3.9 KiB |
-| xml2js parseString (JS object) | 321.65 us | 4.85 MB/s | 3,109 ops/sec | 193.0 KiB |
+| stax-xml EventReaderSync (JS object) | 179.10 us | 8.31 MiB/s | 5,584 ops/sec | 68.5 KiB |
+| stax-xml StreamReaderSync (JS object) | 154.63 us | 9.62 MiB/s | 6,467 ops/sec | 34.0 KiB |
+| stax-xml Converter API (JS object) | 193.10 us | 7.70 MiB/s | 5,179 ops/sec | 47.1 KiB |
+| fast-xml-parser XMLParser (JS object) | 241.77 us | 6.15 MiB/s | 4,136 ops/sec | 202.9 KiB |
+| txml parse (JS object) | 7.56 us | 196.87 MiB/s | 132,331 ops/sec | 3.9 KiB |
+| xml2js parseString (JS object) | 318.40 us | 4.67 MiB/s | 3,141 ops/sec | 196.1 KiB |
 
 ### 4 KiB
 
-| Library | Average | MB/s | Ops/sec | Heap |
+| Library | Average | MiB/s | Ops/sec | Heap |
 | --- | --- | --- | --- | --- |
-| stax-xml EventReaderSync (JS object) | 290.84 us | 15.23 MB/s | 3,438 ops/sec | 158.0 KiB |
-| stax-xml StreamReaderSync (JS object) | 239.02 us | 18.54 MB/s | 4,184 ops/sec | 104.4 KiB |
-| stax-xml Converter API (JS object) | 305.01 us | 14.53 MB/s | 3,279 ops/sec | 118.7 KiB |
-| fast-xml-parser XMLParser (JS object) | 413.99 us | 10.70 MB/s | 2,415 ops/sec | 706.4 KiB |
-| txml parse (JS object) | 18.01 us | 246.06 MB/s | 55,531 ops/sec | 2.9 KiB |
-| xml2js parseString (JS object) | 594.72 us | 7.45 MB/s | 1,681 ops/sec | 497.7 KiB |
+| stax-xml EventReaderSync (JS object) | 284.10 us | 14.87 MiB/s | 3,520 ops/sec | 134.6 KiB |
+| stax-xml StreamReaderSync (JS object) | 242.62 us | 17.42 MiB/s | 4,122 ops/sec | 61.6 KiB |
+| stax-xml Converter API (JS object) | 273.64 us | 15.44 MiB/s | 3,654 ops/sec | 112.0 KiB |
+| fast-xml-parser XMLParser (JS object) | 377.56 us | 11.19 MiB/s | 2,649 ops/sec | 679.9 KiB |
+| txml parse (JS object) | 17.13 us | 246.64 MiB/s | 58,365 ops/sec | 2.9 KiB |
+| xml2js parseString (JS object) | 475.63 us | 8.88 MiB/s | 2,102 ops/sec | 511.4 KiB |
 
 ### 13 MiB
 
-| Library | Average | MB/s | Ops/sec | Heap |
+| Library | Average | MiB/s | Ops/sec | Heap |
 | --- | --- | --- | --- | --- |
-| stax-xml EventReaderSync (JS object) | 124.75 ms | 108.89 MB/s | 8.02 ops/sec | 8.4 MiB |
-| stax-xml StreamReaderSync (JS object) | 115.81 ms | 117.30 MB/s | 8.63 ops/sec | 17.8 MiB |
-| stax-xml Converter API (JS object) | 113.80 ms | 119.37 MB/s | 8.79 ops/sec | 11.8 MiB |
-| fast-xml-parser XMLParser (JS object) | 542.04 ms | 25.06 MB/s | 1.84 ops/sec | 135.3 MiB |
-| txml parse (JS object) | 91.54 ms | 148.39 MB/s | 10.92 ops/sec | 126.8 MiB |
-| xml2js parseString (JS object) | 463.21 ms | 29.33 MB/s | 2.16 ops/sec | 105.5 MiB |
+| stax-xml EventReaderSync (JS object) | 113.67 ms | 113.97 MiB/s | 8.8 ops/sec | 11.8 MiB |
+| stax-xml StreamReaderSync (JS object) | 91.55 ms | 141.51 MiB/s | 10.92 ops/sec | 17.7 MiB |
+| stax-xml Converter API (JS object) | 90.29 ms | 143.49 MiB/s | 11.08 ops/sec | 12.4 MiB |
+| fast-xml-parser XMLParser (JS object) | 489.79 ms | 26.45 MiB/s | 2.04 ops/sec | 135.1 MiB |
+| txml parse (JS object) | 92.86 ms | 139.51 MiB/s | 10.77 ops/sec | 126.9 MiB |
+| xml2js parseString (JS object) | 453.39 ms | 28.57 MiB/s | 2.21 ops/sec | 93.6 MiB |
 
 ### 98 MiB
 
-| Library | Average | MB/s | Ops/sec | Heap |
+| Library | Average | MiB/s | Ops/sec | Heap |
 | --- | --- | --- | --- | --- |
-| stax-xml EventReaderSync (JS object) | 825.55 ms | 123.41 MB/s | 1.21 ops/sec | 21.4 MiB |
-| stax-xml StreamReaderSync (JS object) | 691.88 ms | 147.26 MB/s | 1.45 ops/sec | 40.6 MiB |
-| stax-xml Converter API (JS object) | 635.84 ms | 160.23 MB/s | 1.57 ops/sec | 51.6 MiB |
-| fast-xml-parser XMLParser (JS object) | 3.59 s | 28.37 MB/s | 0.28 ops/sec | 962.8 MiB |
-| txml parse (JS object) | 704.22 ms | 144.67 MB/s | 1.42 ops/sec | 874.3 MiB |
-| xml2js parseString (JS object) | 3.44 s | 29.66 MB/s | 0.29 ops/sec | 638.7 MiB |
+| stax-xml EventReaderSync (JS object) | 804.26 ms | 120.81 MiB/s | 1.24 ops/sec | 46.7 MiB |
+| stax-xml StreamReaderSync (JS object) | 617.80 ms | 157.27 MiB/s | 1.62 ops/sec | 40.2 MiB |
+| stax-xml Converter API (JS object) | 579.55 ms | 167.65 MiB/s | 1.73 ops/sec | 32.5 MiB |
+| fast-xml-parser XMLParser (JS object) | 3.60 s | 26.96 MiB/s | 0.28 ops/sec | 963.3 MiB |
+| txml parse (JS object) | 727.83 ms | 133.50 MiB/s | 1.37 ops/sec | 874.2 MiB |
+| xml2js parseString (JS object) | 3.40 s | 28.59 MiB/s | 0.29 ops/sec | 642.2 MiB |
 
 ## Maintained Node XML Parser Comparison
 
 | Library | Average | Ops/sec | Heap |
 | --- | --- | --- | --- |
-| stax-xml EventReaderSync (JS event checksum) | 322.49 us | 3,101 ops/sec | 180.3 KiB |
-| stax-xml StreamReaderSync (JS event checksum) | 293.57 us | 3,406 ops/sec | 93.0 KiB |
-| fast-xml-parser XMLParser | 384.37 us | 2,602 ops/sec | 761.0 KiB |
-| txml parse | 66.74 us | 14,984 ops/sec | 82.9 KiB |
-| xml2js parseString | 472.70 us | 2,116 ops/sec | 545.4 KiB |
-| sax strict event parser | 370.79 us | 2,697 ops/sec | 385.7 KiB |
-| saxes event parser | 238.26 us | 4,197 ops/sec | 92.6 KiB |
-| htmlparser2 xmlMode parser | 334.91 us | 2,986 ops/sec | 287.3 KiB |
+| stax-xml EventReaderSync (JS event checksum) | 301.65 us | 3,315 ops/sec | 159.1 KiB |
+| stax-xml StreamReaderSync (JS event checksum) | 260.54 us | 3,838 ops/sec | 89.3 KiB |
+| fast-xml-parser XMLParser | 372.94 us | 2,681 ops/sec | 737.5 KiB |
+| txml parse | 67.15 us | 14,893 ops/sec | 79.7 KiB |
+| xml2js parseString | 477.54 us | 2,094 ops/sec | 530.4 KiB |
+| sax strict event parser | 400.24 us | 2,499 ops/sec | 394.8 KiB |
+| saxes event parser | 240.04 us | 4,166 ops/sec | 92.6 KiB |
+| htmlparser2 xmlMode parser | 328.33 us | 3,046 ops/sec | 284.4 KiB |
 
 ## StreamReaderSync Incremental Size Series
 
 | Size | Throughput | Average | Heap delta | RSS delta |
 | --- | --- | --- | --- | --- |
-| (1MiB generated chunks) | 50.18 MiB/s | 19.93 ms | 4.1 MiB | 752.0 KiB |
-| (10MiB generated chunks) | 76.00 MiB/s | 131.57 ms | 3.8 MiB | 512.0 KiB |
-| (100MiB generated chunks) | 79.42 MiB/s | 1.26 s | 7.0 MiB | 33.2 MiB |
-| (1GiB generated chunks) | 77.83 MiB/s | 13.16 s | 32.2 MiB | 66.4 MiB |
-| (4GiB generated chunks) | 87.72 MiB/s | 46.69 s | 32.5 MiB | 77.5 MiB |
+| (1MiB generated chunks) | 54.03 MiB/s | 18.51 ms | 4.0 MiB | 752.0 KiB |
+| (10MiB generated chunks) | 81.74 MiB/s | 122.34 ms | 7.2 MiB | 8.5 MiB |
+| (100MiB generated chunks) | 85.17 MiB/s | 1.17 s | 12.2 MiB | 33.2 MiB |
+| (1GiB generated chunks) | 86.99 MiB/s | 11.77 s | 10.3 MiB | 67.1 MiB |
+| (4GiB generated chunks) | 96.00 MiB/s | 42.67 s | 29.8 MiB | 78.0 MiB |
 
 ## Runtime Matrix
 
-The same generated 16 MiB fixture and checksum workloads run on Node, Bun, and Deno. Memory columns are absolute measured-run endpoint peaks for each runtime process.
+The same generated 16 MiB fixture and checksum workloads run on Node and Bun. Memory columns are absolute measured-run endpoint peaks for each runtime process.
 
 | Runtime | Workload | Throughput | Average | Peak heap | Peak RSS | Events | Checksum |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| node 26.5.0 | stream-sync-type-only | 118.12 MiB/s | 135.45 ms | 7.5 MiB | 132.0 MiB | 1,024,909 | 879435954 |
-| node 26.5.0 | stream-sync-name-text | 81.27 MiB/s | 196.86 ms | 8.7 MiB | 132.9 MiB | 1,024,909 | -1201287088 |
-| node 26.5.0 | stream-sync-full | 64.04 MiB/s | 249.85 ms | 21.2 MiB | 153.8 MiB | 1,024,909 | -855783368 |
-| node 26.5.0 | event-sync-full | 55.44 MiB/s | 288.57 ms | 8.4 MiB | 154.2 MiB | 1,024,909 | -855783368 |
-| bun 1.3.14 | stream-sync-type-only | 195.12 MiB/s | 82.00 ms | 33.1 MiB | 189.8 MiB | 1,024,909 | 879435954 |
-| bun 1.3.14 | stream-sync-name-text | 143.15 MiB/s | 111.77 ms | 32.9 MiB | 219.9 MiB | 1,024,909 | -1201287088 |
-| bun 1.3.14 | stream-sync-full | 85.82 MiB/s | 186.44 ms | 33.0 MiB | 227.8 MiB | 1,024,909 | -855783368 |
-| bun 1.3.14 | event-sync-full | 72.36 MiB/s | 221.11 ms | 17.0 MiB | 268.7 MiB | 1,024,909 | -855783368 |
-| deno 2.9.3 (v8 14.9.207.2-rusty) | stream-sync-type-only | 132.61 MiB/s | 120.65 ms | 26.2 MiB | 118.7 MiB | 1,024,909 | 879435954 |
-| deno 2.9.3 (v8 14.9.207.2-rusty) | stream-sync-name-text | 86.09 MiB/s | 185.85 ms | 29.3 MiB | 119.3 MiB | 1,024,909 | -1201287088 |
-| deno 2.9.3 (v8 14.9.207.2-rusty) | stream-sync-full | 67.07 MiB/s | 238.57 ms | 31.5 MiB | 139.0 MiB | 1,024,909 | -855783368 |
-| deno 2.9.3 (v8 14.9.207.2-rusty) | event-sync-full | 59.98 MiB/s | 266.74 ms | 36.8 MiB | 139.3 MiB | 1,024,909 | -855783368 |
+| node 26.15.0 | stream-sync-type-only | 142.99 MiB/s | 111.90 ms | 7.7 MiB | 116.1 MiB | 1,024,909 | 879435954 |
+| node 26.15.0 | stream-sync-name-text | 92.84 MiB/s | 172.33 ms | 8.5 MiB | 117.0 MiB | 1,024,909 | -1201287088 |
+| node 26.15.0 | stream-sync-full | 75.27 MiB/s | 212.58 ms | 15.8 MiB | 126.4 MiB | 1,024,909 | -855783368 |
+| node 26.15.0 | event-sync-full | 61.19 MiB/s | 261.46 ms | 8.4 MiB | 140.0 MiB | 1,024,909 | -855783368 |
+| bun 1.3.14 | stream-sync-type-only | 277.31 MiB/s | 57.70 ms | 33.1 MiB | 176.5 MiB | 1,024,909 | 879435954 |
+| bun 1.3.14 | stream-sync-name-text | 183.70 MiB/s | 87.10 ms | 32.9 MiB | 207.1 MiB | 1,024,909 | -1201287088 |
+| bun 1.3.14 | stream-sync-full | 102.00 MiB/s | 156.86 ms | 33.0 MiB | 217.9 MiB | 1,024,909 | -855783368 |
+| bun 1.3.14 | event-sync-full | 81.86 MiB/s | 195.44 ms | 17.1 MiB | 266.6 MiB | 1,024,909 | -855783368 |
 
 ## Cross-Language Reader Comparison
 
@@ -107,18 +103,18 @@ The same UTF-8 file is read and parsed by public pull-reader APIs in Node, Java,
 
 | Reader | Median throughput | Median time | Events | Checksum |
 | --- | --- | --- | --- | --- |
-| stax-xml StreamReaderSync (v26.5.0) | 97.4 MiB/s | 164.21 ms | 967,965 | 36104832 |
-| Woodstox 6.7.0 (Java 25.0.2) | 284.4 MiB/s | 56.25 ms | 967,965 | 36104832 |
-| quick-xml 0.40.1 (Rust 1.95.0) | 597.6 MiB/s | 26.77 ms | 967,965 | 36104832 |
+| stax-xml StreamReaderSync (v26.15.0) | 106.2 MiB/s | 150.70 ms | 967,965 | 36104832 |
+| Woodstox 6.7.0 (Java 25.0.5) | 314.6 MiB/s | 50.86 ms | 967,965 | 36104832 |
+| quick-xml 0.40.1 (Rust 1.98.1) | 565.2 MiB/s | 28.31 ms | 967,965 | 36104832 |
 
 ## Converter IR Projection
 
-Converter section generated: 2026-07-19T07:37:29.869Z
+Converter section generated: 2026-12-10T10:31:50.627Z
 
 | Projection | Throughput | Average | Heap delta | RSS delta | Checksum |
 | --- | --- | --- | --- | --- | --- |
-| Manual StreamReaderSync projection | 108.48 MiB/s | 147.49 ms | 57.7 MiB | 3.3 MiB | -1845341048 |
-| Converter schema.parseSync(bytes) | 86.86 MiB/s | 184.21 ms | 60.8 MiB | 3.5 MiB | -1845341048 |
+| Manual StreamReaderSync projection | 111.40 MiB/s | 143.63 ms | 53.7 MiB | 3.4 MiB | -1845341048 |
+| Converter schema.parseSync(bytes) | 88.55 MiB/s | 180.69 ms | 67.9 MiB | 3.5 MiB | -1845341048 |
 
 The converter row uses `schema.parseSync(bytes)`: schema is lowered to IR, then executed by generated code when runtime code generation is available. It is compared only with the equivalent manual object projection on this catalog fixture.
 
@@ -128,9 +124,9 @@ The public writer APIs in Node, Java, and Rust generate the same compact XML wor
 
 | Writer | Median throughput | Median time | Written | Records |
 | --- | --- | --- | --- | --- |
-| stax-xml WriterSyncSink (v26.5.0) | 149.1 MiB/s | 68.93 ms | 10.3 MiB | 12,798 |
-| Woodstox 6.7.0 (Java 25.0.2) | 106.5 MiB/s | 96.46 ms | 10.3 MiB | 12,798 |
-| quick-xml 0.40.1 (Rust 1.95.0) | 185.9 MiB/s | 55.28 ms | 10.3 MiB | 12,798 |
+| stax-xml WriterSyncSink (v26.15.0) | 254.5 MiB/s | 40.38 ms | 10.3 MiB | 12,798 |
+| Woodstox 6.7.0 (Java 25.0.5) | 130.5 MiB/s | 78.73 ms | 10.3 MiB | 12,798 |
+| quick-xml 0.40.1 (Rust 1.98.1) | 350.5 MiB/s | 29.32 ms | 10.3 MiB | 12,798 |
 
 ### Reader/Writer Throughput Asymmetry
 

@@ -1,6 +1,6 @@
 ---
 title: Web Server 연동
-description: Node, Fastify, Hono, Next.js, Bun, Deno, edge request stream에서 StAX-XML을 사용하는 방법.
+description: Node, Fastify, Hono, Next.js, Bun, edge request stream에서 StAX-XML을 사용하는 방법.
 head:
   - tag: meta
     attrs:
@@ -186,29 +186,6 @@ Bun.serve({
 });
 ```
 
-## Deno
-
-Deno server API도 fetch-compatible이므로 같은 stream 경로를 사용합니다.
-
-```ts
-import { EventReader, XmlEventType } from 'npm:stax-xml';
-
-Deno.serve(async (request) => {
-  if (!request.body) {
-    return Response.json({ error: 'Missing request body' }, { status: 400 });
-  }
-
-  let elements = 0;
-  for await (const event of new EventReader(request.body)) {
-    if (event.type === XmlEventType.START_ELEMENT) {
-      elements++;
-    }
-  }
-
-  return Response.json({ elements });
-});
-```
-
 ## Backpressure와 CPU work
 
 `EventReader`는 I/O boundary에서 request stream을 await한 뒤, 도착한 byte batch를
@@ -216,6 +193,6 @@ Deno.serve(async (request) => {
 매우 큰 batch는 parsing되는 동안 JavaScript thread를 점유합니다.
 
 Latency에 민감한 server에서는 incoming chunk를 bounded하게 유지하고 parser loop 안에
-무거운 business logic을 넣지 마세요. 필요한 field만 최소한으로 추출한 뒤, request
-latency보다 inline completion이 덜 중요하면 queue나 worker로 domain work를 넘기는
-편이 낫습니다.
+무거운 business logic을 넣지 마세요. 필요한 field만 최소한으로 추출한 뒤, 즉시
+완료(inline completion)보다 request latency가 더 중요하다면 queue나 worker로 domain
+work를 넘기는 편이 낫습니다.

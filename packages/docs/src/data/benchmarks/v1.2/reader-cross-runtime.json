@@ -1,0 +1,81 @@
+{
+  "generatedAt": "2026-12-10T10:29:37.776Z",
+  "fixture": {
+    "path": "/Users/senghyunjo/github/stax-xml/packages/benchmark/test-data/runtime-comparison-16mib.xml",
+    "sizeBytes": 16777038,
+    "contract": "end-to-end file I/O and full pull-reader materialization"
+  },
+  "options": {
+    "warmups": 1,
+    "runs": 3
+  },
+  "environment": {
+    "node": "v26.15.0",
+    "java": "25.0.5",
+    "woodstox": "6.7.0",
+    "rust": "1.98.1",
+    "quickXml": "0.40.1"
+  },
+  "cases": {
+    "stax-xml": [
+      {
+        "events": 967965,
+        "checksum": 36104832,
+        "seconds": 0.15069983299999967,
+        "throughputMiBs": 106.17019227865843
+      },
+      {
+        "events": 967965,
+        "checksum": 36104832,
+        "seconds": 0.14598220899999978,
+        "throughputMiBs": 109.60123398305134
+      },
+      {
+        "events": 967965,
+        "checksum": 36104832,
+        "seconds": 0.15223499999999968,
+        "throughputMiBs": 105.09955165350749
+      }
+    ],
+    "woodstox": [
+      {
+        "events": 967965,
+        "checksum": 36104832,
+        "seconds": 0.063092792,
+        "throughputMiBs": 253.59204655219062
+      },
+      {
+        "events": 967965,
+        "checksum": 36104832,
+        "seconds": 0.050859125,
+        "throughputMiBs": 314.5911426115113
+      },
+      {
+        "events": 967965,
+        "checksum": 36104832,
+        "seconds": 0.046902958,
+        "throughputMiBs": 341.1262514822984
+      }
+    ],
+    "quick-xml": [
+      {
+        "events": 967965,
+        "checksum": 36104832,
+        "seconds": 0.029950875,
+        "throughputMiBs": 534.2024313470534
+      },
+      {
+        "events": 967965,
+        "checksum": 36104832,
+        "seconds": 0.028309542,
+        "throughputMiBs": 565.174464707754
+      },
+      {
+        "events": 967965,
+        "checksum": 36104832,
+        "seconds": 0.028065583,
+        "throughputMiBs": 570.0872219889991
+      }
+    ]
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "generatedAt": "2026-12-10T10:29:32.900Z",
+  "environment": {
+    "cpuName": "Apple M4",
+    "platform": "darwin-arm64",
+    "node": "v26.15.0"
+  },
+  "fixture": {
+    "path": "/Users/senghyunjo/github/stax-xml/packages/benchmark/test-data/runtime-comparison-16mib.xml",
+    "sizeBytes": 16777038,
+    "sizeMiB": 15.99983024597168
+  },
+  "options": {
+    "runs": 3,
+    "warmups": 1,
+    "runtimes": [
+      "node",
+      "bun"
+    ]
+  },
+  "results": [
+    {
+      "runtime": {
+        "id": "node",
+        "version": "26.15.0"
+      },
+      "file": {
+        "path": "/Users/senghyunjo/github/stax-xml/packages/benchmark/test-data/runtime-comparison-16mib.xml",
+        "sizeBytes": 16777038,
+        "sizeMiB": 15.99983024597168
+      },
+      "options": {
+        "runs": 3,
+        "warmups": 1,
+        "retentionRuns": 0
+      },
+      "scenarios": [
+        {
+          "id": "stream-sync-type-only",
+          "status": "ok",
+          "avgMs": 111.89709766666665,
+          "minMs": 111.54962499999999,
+          "maxMs": 112.21583399999997,
+          "mibPerSec": 142.9869994808446,
+          "eventCount": 1024909,
+          "checksum": 879435954,
+          "peakRssBytes": 121782272,
+          "peakHeapUsedBytes": 8028312,
+          "samplesMs": [
+            111.54962499999999,
+            111.92583399999998,
+            112.21583399999997
+          ]
+        },
+        {
+          "id": "stream-sync-name-text",
+          "status": "ok",
+          "avgMs": 172.32959700000004,
+          "minMs": 171.08095900000012,
+          "maxMs": 174.157416,
+          "mibPerSec": 92.8443547974622,
+          "eventCount": 1024909,
+          "checksum": -1201287088,
+          "peakRssBytes": 122699776,
+          "peakHeapUsedBytes": 8872368,
+          "samplesMs": [
+            174.157416,
+            171.75041599999997,
+            171.08095900000012
+          ]
+        },
+        {
+          "id": "stream-sync-full",
+          "status": "ok",
+          "avgMs": 212.57624999999993,
+          "minMs": 204.876041,
+          "maxMs": 216.93349999999987,
+          "mibPerSec": 75.2663114810412,
+          "eventCount": 1024909,
+          "checksum": -855783368,
+          "peakRssBytes": 132513792,
+          "peakHeapUsedBytes": 16527856,
+          "samplesMs": [
+            215.9192089999999,
+            216.93349999999987,
+            204.876041
+          ]
+        },
+        {
+          "id": "event-sync-full",
+          "status": "ok",
+          "avgMs": 261.4627356666667,
+          "minMs": 259.262166,
+          "maxMs": 265.33058299999993,
+          "mibPerSec": 61.19353951214496,
+          "eventCount": 1024909,
+          "checksum": -855783368,
+          "peakRssBytes": 146767872,
+          "peakHeapUsedBytes": 8787584,
+          "samplesMs": [
+            265.33058299999993,
+            259.262166,
+            259.79545800000005
+          ]
+        }
+      ],
+      "retention": {
+        "status": "disabled",
+        "requestedRuns": 0,
+        "evidenceOnly": true,
+        "scenarios": []
+      },
+      "status": "ok"
+    },
+    {
+      "runtime": {
+        "id": "bun",
+        "version": "1.3.14"
+      },
+      "file": {
+        "path": "/Users/senghyunjo/github/stax-xml/packages/benchmark/test-data/runtime-comparison-16mib.xml",
+        "sizeBytes": 16777038,
+        "sizeMiB": 15.99983024597168
+      },
+      "options": {
+        "runs": 3,
+        "warmups": 1,
+        "retentionRuns": 0
+      },
+      "scenarios": [
+        {
+          "id": "stream-sync-type-only",
+          "status": "ok",
+          "avgMs": 57.697472000000005,
+          "minMs": 52.532208,
+          "maxMs": 66.583708,
+          "mibPerSec": 277.3055680146901,
+          "eventCount": 1024909,
+          "checksum": 879435954,
+          "peakRssBytes": 185073664,
+          "peakHeapUsedBytes": 34669061,
+          "samplesMs": [
+            52.532208,
+            66.583708,
+            53.976500000000016
+          ]
+        },
+        {
+          "id": "stream-sync-name-text",
+          "status": "ok",
+          "avgMs": 87.09737500000001,
+          "minMs": 86.79445900000002,
+          "maxMs": 87.61895800000002,
+          "mibPerSec": 183.70048748279356,
+          "eventCount": 1024909,
+          "checksum": -1201287088,
+          "peakRssBytes": 217186304,
+          "peakHeapUsedBytes": 34504005,
+          "samplesMs": [
+            86.87870800000002,
+            86.79445900000002,
+            87.61895800000002
+          ]
+        },
+        {
+          "id": "stream-sync-full",
+          "status": "ok",
+          "avgMs": 156.86305533333334,
+          "minMs": 133.07616600000006,
+          "maxMs": 174.1675419999999,
+          "mibPerSec": 101.99871609010872,
+          "eventCount": 1024909,
+          "checksum": -855783368,
+          "peakRssBytes": 228524032,
+          "peakHeapUsedBytes": 34608742,
+          "samplesMs": [
+            174.1675419999999,
+            163.345458,
+            133.07616600000006
+          ]
+        },
+        {
+          "id": "event-sync-full",
+          "status": "ok",
+          "avgMs": 195.44311133333335,
+          "minMs": 193.9976670000001,
+          "maxMs": 198.20399999999995,
+          "mibPerSec": 81.86438568655178,
+          "eventCount": 1024909,
+          "checksum": -855783368,
+          "peakRssBytes": 279576576,
+          "peakHeapUsedBytes": 17891950,
+          "samplesMs": [
+            198.20399999999995,
+            193.9976670000001,
+            194.12766699999997
+          ]
+        }
+      ],
+      "retention": {
+        "status": "disabled",
+        "requestedRuns": 0,
+        "evidenceOnly": true,
+        "scenarios": []
+      },
+      "status": "ok"
+    }
+  ]
+}

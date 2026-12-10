@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-07-19T09:30:01.566Z",
-  "runId": "2026-07-19T09-30-01-566Z",
+  "generatedAt": "2026-12-10T10:32:20.390Z",
+  "runId": "2026-12-10T10-32-20-389Z",
   "contract": {
     "parser": "pure JavaScript public API surfaces",
     "excludes": [
@@ -22,10 +22,10 @@
   "environment": {
     "arch": "arm64-darwin",
     "runtime": "node",
-    "version": "26.5.0",
+    "version": "26.15.0",
     "cpuName": "Apple M4",
     "cpuGHz": 2.4,
-    "packageManager": "pnpm@11.12.0",
+    "packageManager": "pnpm@11.13.1",
     "packages": [
       {
         "name": "fast-xml-parser",
@@ -72,7 +72,7 @@
       {
         "name": "stax-xml",
         "declared": "workspace:*",
-        "version": "1.1.0",
+        "version": "1.2.0",
         "source": "workspace",
         "status": "ok"
       },
@@ -101,23 +101,23 @@
     "nodeComponents": [
       {
         "name": "acorn",
-        "version": "8.17.0"
+        "version": "8.19.0"
       },
       {
         "name": "ada",
-        "version": "3.4.4"
+        "version": "4.0.0"
       },
       {
         "name": "amaro",
-        "version": "1.1.10"
+        "version": "1.3.0"
       },
       {
         "name": "ares",
-        "version": "1.34.6"
+        "version": "1.34.9"
       },
       {
         "name": "brotli",
-        "version": "1.2.0"
+        "version": "1.2.1"
       },
       {
         "name": "cldr",
@@ -129,15 +129,15 @@
       },
       {
         "name": "libffi",
-        "version": "3.6.0"
+        "version": "3.8.2"
       },
       {
         "name": "lief",
-        "version": "0.17.0"
+        "version": "1.0.0"
       },
       {
         "name": "llhttp",
-        "version": "9.4.2"
+        "version": "9.5.0"
       },
       {
         "name": "merve",
@@ -153,7 +153,7 @@
       },
       {
         "name": "nbytes",
-        "version": "0.1.4"
+        "version": "0.1.5"
       },
       {
         "name": "ncrypto",
@@ -161,7 +161,7 @@
       },
       {
         "name": "nghttp2",
-        "version": "1.69.0"
+        "version": "1.71.0"
       },
       {
         "name": "nghttp3",
@@ -173,15 +173,15 @@
       },
       {
         "name": "node",
-        "version": "26.5.0"
+        "version": "26.15.0"
       },
       {
         "name": "openssl",
-        "version": "3.5.7"
+        "version": "3.5.10"
       },
       {
         "name": "simdjson",
-        "version": "4.6.4"
+        "version": "5.3.0"
       },
       {
         "name": "simdutf",
@@ -189,15 +189,15 @@
       },
       {
         "name": "sqlite",
-        "version": "3.53.3"
+        "version": "3.54.1"
       },
       {
         "name": "tz",
-        "version": "2026b"
+        "version": "2026e"
       },
       {
         "name": "undici",
-        "version": "8.7.0"
+        "version": "8.14.1"
       },
       {
         "name": "unicode",
@@ -213,15 +213,15 @@
       },
       {
         "name": "v8",
-        "version": "14.6.202.34-node.24"
+        "version": "14.6.202.34-node.58"
       },
       {
         "name": "zlib",
-        "version": "1.3.2.1-motley-3246f1b"
+        "version": "1.4-02826db"
       },
       {
         "name": "zstd",
-        "version": "1.5.7"
+        "version": "1.6.0"
       }
     ]
   },
@@ -240,64 +240,65 @@
       "context": {
         "arch": "arm64-darwin",
         "runtime": "node",
-        "version": "26.5.0",
+        "version": "26.15.0",
         "cpuName": "Apple M4",
-        "cpuGHz": 4.01
+        "cpuGHz": 4.07,
+        "fixtureBytes": 1560
       },
       "cases": [
         {
           "label": "stax-xml EventReaderSync (JS object)",
-          "avgNs": 180455.33044982533,
-          "minNs": 112000,
-          "p75Ns": 181208,
-          "p99Ns": 197750,
-          "maxNs": 370208,
-          "heapAvgBytes": 69648.48526863084
+          "avgNs": 179097.36878217105,
+          "minNs": 168375,
+          "p75Ns": 180084,
+          "p99Ns": 200250,
+          "maxNs": 347167,
+          "heapAvgBytes": 70171.76068376069
         },
         {
           "label": "stax-xml StreamReaderSync (JS object)",
-          "avgNs": 160272.13274336283,
-          "minNs": 151625,
-          "p75Ns": 162125,
-          "p99Ns": 180083,
-          "maxNs": 209042,
-          "heapAvgBytes": 35317.126760563384
+          "avgNs": 154634.59621993126,
+          "minNs": 146334,
+          "p75Ns": 156292,
+          "p99Ns": 175709,
+          "maxNs": 194667,
+          "heapAvgBytes": 34774.27397260274
         },
         {
           "label": "stax-xml Converter API (JS object)",
-          "avgNs": 198773.45149911818,
-          "minNs": 182709,
-          "p75Ns": 199125,
-          "p99Ns": 356250,
-          "maxNs": 426083,
-          "heapAvgBytes": 50107.74285714285
+          "avgNs": 193096.54010695187,
+          "minNs": 179917,
+          "p75Ns": 194125,
+          "p99Ns": 238041,
+          "maxNs": 402125,
+          "heapAvgBytes": 48231.068100358425
         },
         {
           "label": "fast-xml-parser XMLParser (JS object)",
-          "avgNs": 246266.80145720358,
-          "minNs": 225958,
-          "p75Ns": 251416.99999904633,
-          "p99Ns": 282417,
-          "maxNs": 329042,
-          "heapAvgBytes": 206754.27737226276
+          "avgNs": 241769.50892856802,
+          "minNs": 219084,
+          "p75Ns": 246709,
+          "p99Ns": 285417,
+          "maxNs": 333875,
+          "heapAvgBytes": 207723.55714285714
         },
         {
           "label": "txml parse (JS object)",
-          "avgNs": 7478.860720903445,
-          "minNs": 7425.150634765625,
-          "p75Ns": 7488.922119140625,
-          "p99Ns": 7547.871826171875,
-          "maxNs": 7588.94873046875,
-          "heapAvgBytes": 3949.25390625
+          "avgNs": 7556.818540915465,
+          "minNs": 7474.96533203125,
+          "p75Ns": 7593.95361328125,
+          "p99Ns": 7633.60595703125,
+          "maxNs": 7652.852294921875,
+          "heapAvgBytes": 3950.1452125726746
         },
         {
           "label": "xml2js parseString (JS object)",
-          "avgNs": 321645.76024590165,
-          "minNs": 298708,
-          "p75Ns": 326375,
-          "p99Ns": 360250,
-          "maxNs": 384875,
-          "heapAvgBytes": 197663.95209580837
+          "avgNs": 318401.73107569723,
+          "minNs": 292625,
+          "p75Ns": 323000,
+          "p99Ns": 387791,
+          "maxNs": 422583,
+          "heapAvgBytes": 200809.83188405796
         }
       ]
     },
@@ -307,64 +308,65 @@
       "context": {
         "arch": "arm64-darwin",
         "runtime": "node",
-        "version": "26.5.0",
+        "version": "26.15.0",
         "cpuName": "Apple M4",
-        "cpuGHz": 4
+        "cpuGHz": 3.99,
+        "fixtureBytes": 4431
       },
       "cases": [
         {
           "label": "stax-xml EventReaderSync (JS object)",
-          "avgNs": 290844.8589743625,
-          "minNs": 154333,
-          "p75Ns": 321042,
-          "p99Ns": 344500,
-          "maxNs": 360959,
-          "heapAvgBytes": 161781.265625
+          "avgNs": 284097.2173113674,
+          "minNs": 134957.99999809265,
+          "p75Ns": 299666,
+          "p99Ns": 321125,
+          "maxNs": 338000,
+          "heapAvgBytes": 137801.19470699434
         },
         {
           "label": "stax-xml StreamReaderSync (JS object)",
-          "avgNs": 239018.0954954955,
-          "minNs": 136667,
-          "p75Ns": 284958,
-          "p99Ns": 299083,
-          "maxNs": 307084,
-          "heapAvgBytes": 106872.673992674
+          "avgNs": 242619.09074410165,
+          "minNs": 116291,
+          "p75Ns": 254209,
+          "p99Ns": 270083,
+          "maxNs": 274000,
+          "heapAvgBytes": 63063.88081936685
         },
         {
           "label": "stax-xml Converter API (JS object)",
-          "avgNs": 305010.8802946593,
-          "minNs": 176666,
-          "p75Ns": 331208,
-          "p99Ns": 350458,
-          "maxNs": 443375,
-          "heapAvgBytes": 121579.2032193159
+          "avgNs": 273640.78571428574,
+          "minNs": 169083,
+          "p75Ns": 305166,
+          "p99Ns": 326667,
+          "maxNs": 332500,
+          "heapAvgBytes": 114734.17836812144
         },
         {
           "label": "fast-xml-parser XMLParser (JS object)",
-          "avgNs": 413994.0573566085,
-          "minNs": 257250,
-          "p75Ns": 438709,
-          "p99Ns": 668291,
-          "maxNs": 854667,
-          "heapAvgBytes": 723317.0200573066
+          "avgNs": 377558.05241935485,
+          "minNs": 241375,
+          "p75Ns": 392791,
+          "p99Ns": 448250,
+          "maxNs": 570792,
+          "heapAvgBytes": 696213.6140350878
         },
         {
           "label": "txml parse (JS object)",
-          "avgNs": 18007.921012369792,
-          "minNs": 17233.6630859375,
-          "p75Ns": 18726.1962890625,
-          "p99Ns": 18929.616455078125,
-          "maxNs": 18968.068359375,
-          "heapAvgBytes": 3007.9024465460525
+          "avgNs": 17133.422805786133,
+          "minNs": 17048.390625,
+          "p75Ns": 17163.472412109375,
+          "p99Ns": 17207.50927734375,
+          "maxNs": 17218.210693359375,
+          "heapAvgBytes": 3000.89833984375
         },
         {
           "label": "xml2js parseString (JS object)",
-          "avgNs": 594721.6909090909,
-          "minNs": 240541,
-          "p75Ns": 606000,
-          "p99Ns": 1191834,
-          "maxNs": 1210416,
-          "heapAvgBytes": 509610.76411960134
+          "avgNs": 475634.93176972284,
+          "minNs": 197292,
+          "p75Ns": 537833,
+          "p99Ns": 588917,
+          "maxNs": 604000,
+          "heapAvgBytes": 523679.10313901346
         }
       ]
     },
@@ -374,64 +376,65 @@
       "context": {
         "arch": "arm64-darwin",
         "runtime": "node",
-        "version": "26.5.0",
+        "version": "26.15.0",
         "cpuName": "Apple M4",
-        "cpuGHz": 3.91
+        "cpuGHz": 3.99,
+        "fixtureBytes": 13584398
       },
       "cases": [
         {
           "label": "stax-xml EventReaderSync (JS object)",
-          "avgNs": 124748413.08333333,
-          "minNs": 120399708,
-          "p75Ns": 126461417,
-          "p99Ns": 129054916,
-          "maxNs": 129694375,
-          "heapAvgBytes": 8765474.666666666
+          "avgNs": 113674986.22222222,
+          "minNs": 112874500,
+          "p75Ns": 113992375,
+          "p99Ns": 114086791,
+          "maxNs": 114122792,
+          "heapAvgBytes": 12373537.846153846
         },
         {
           "label": "stax-xml StreamReaderSync (JS object)",
-          "avgNs": 115810229.0833327,
-          "minNs": 109815750,
-          "p75Ns": 117393500,
-          "p99Ns": 121998874.99999619,
-          "maxNs": 128903665.99999619,
-          "heapAvgBytes": 18669550
+          "avgNs": 91549852.27272727,
+          "minNs": 90761291,
+          "p75Ns": 91710250,
+          "p99Ns": 91864125,
+          "maxNs": 92742583,
+          "heapAvgBytes": 18594474.666666668
         },
         {
           "label": "stax-xml Converter API (JS object)",
-          "avgNs": 113799232.58333366,
-          "minNs": 107206749.99999619,
-          "p75Ns": 115481417.00000381,
-          "p99Ns": 117482875,
-          "maxNs": 122499292,
-          "heapAvgBytes": 12357354.666666666
+          "avgNs": 90287385.49999969,
+          "minNs": 89048125.00000381,
+          "p75Ns": 90706707.99999619,
+          "p99Ns": 91456624.99999619,
+          "maxNs": 92291583.99999619,
+          "heapAvgBytes": 13024023
         },
         {
           "label": "fast-xml-parser XMLParser (JS object)",
-          "avgNs": 542044920.0833334,
-          "minNs": 486606792,
-          "p75Ns": 506397166,
-          "p99Ns": 626873458,
-          "maxNs": 897576458,
-          "heapAvgBytes": 141822750
+          "avgNs": 489791624.9166667,
+          "minNs": 486486334,
+          "p75Ns": 491843416,
+          "p99Ns": 493688542,
+          "maxNs": 498707292,
+          "heapAvgBytes": 141651666
         },
         {
           "label": "txml parse (JS object)",
-          "avgNs": 91544265.0909091,
-          "minNs": 91178334,
-          "p75Ns": 91700166,
-          "p99Ns": 91841083,
-          "maxNs": 91844375,
-          "heapAvgBytes": 132984314.66666667
+          "avgNs": 92861753.81818181,
+          "minNs": 92089833,
+          "p75Ns": 93153875,
+          "p99Ns": 93734958,
+          "maxNs": 94285459,
+          "heapAvgBytes": 133021106.66666667
         },
         {
           "label": "xml2js parseString (JS object)",
-          "avgNs": 463212694.25,
-          "minNs": 451260000,
-          "p75Ns": 464312333,
-          "p99Ns": 474679750,
-          "maxNs": 502827833,
-          "heapAvgBytes": 110634562.66666667
+          "avgNs": 453394683.9166667,
+          "minNs": 449444583,
+          "p75Ns": 454123833,
+          "p99Ns": 457058583,
+          "maxNs": 463413667,
+          "heapAvgBytes": 98139520.66666667
         }
       ]
     },
@@ -441,64 +444,65 @@
       "context": {
         "arch": "arm64-darwin",
         "runtime": "node",
-        "version": "26.5.0",
+        "version": "26.15.0",
         "cpuName": "Apple M4",
-        "cpuGHz": 3.48
+        "cpuGHz": 4.01,
+        "fixtureBytes": 101882907
       },
       "cases": [
         {
           "label": "stax-xml EventReaderSync (JS object)",
-          "avgNs": 825551159.7499994,
-          "minNs": 810802874.9999924,
-          "p75Ns": 833024666,
-          "p99Ns": 838050333,
-          "maxNs": 838544667,
-          "heapAvgBytes": 22477462.666666668
+          "avgNs": 804261913.2500013,
+          "minNs": 799459333.0000076,
+          "p75Ns": 805947209,
+          "p99Ns": 810704500,
+          "maxNs": 810716667,
+          "heapAvgBytes": 49011203.333333336
         },
         {
           "label": "stax-xml StreamReaderSync (JS object)",
-          "avgNs": 691877590.25,
-          "minNs": 685411875,
-          "p75Ns": 693960792,
-          "p99Ns": 695868792,
-          "maxNs": 697384292,
-          "heapAvgBytes": 42584470.666666664
+          "avgNs": 617799170.0833334,
+          "minNs": 612248083,
+          "p75Ns": 621485208,
+          "p99Ns": 625157375,
+          "maxNs": 627648167,
+          "heapAvgBytes": 42189686.666666664
         },
         {
           "label": "stax-xml Converter API (JS object)",
-          "avgNs": 635837003.6666666,
-          "minNs": 631441833,
-          "p75Ns": 636030833,
-          "p99Ns": 641085708,
-          "maxNs": 643327084,
-          "heapAvgBytes": 54087261.333333336
+          "avgNs": 579552777.9166666,
+          "minNs": 572631625,
+          "p75Ns": 582912791,
+          "p99Ns": 584961042,
+          "maxNs": 590596084,
+          "heapAvgBytes": 34075388
         },
         {
           "label": "fast-xml-parser XMLParser (JS object)",
-          "avgNs": 3590689347.333336,
-          "minNs": 3531592584,
-          "p75Ns": 3607604042,
-          "p99Ns": 3627684833,
-          "maxNs": 3635525709,
-          "heapAvgBytes": 1009549393.3333334
+          "avgNs": 3604167882.0833344,
+          "minNs": 3545238500,
+          "p75Ns": 3620567958,
+          "p99Ns": 3642811792,
+          "maxNs": 3678089416,
+          "heapAvgBytes": 1010090285.3333334
         },
         {
           "label": "txml parse (JS object)",
-          "avgNs": 704221739.75,
-          "minNs": 688432000,
-          "p75Ns": 706625417,
-          "p99Ns": 722268917,
-          "maxNs": 725766042,
-          "heapAvgBytes": 916742124.6666666
+          "avgNs": 727825736,
+          "minNs": 700430041,
+          "p75Ns": 739329375,
+          "p99Ns": 749786500.0000153,
+          "maxNs": 758926958,
+          "heapAvgBytes": 916716796.6666666
         },
         {
           "label": "xml2js parseString (JS object)",
-          "avgNs": 3435352632,
-          "minNs": 3395043000,
-          "p75Ns": 3426683792,
-          "p99Ns": 3509555625,
-          "maxNs": 3574599000,
-          "heapAvgBytes": 669748849.3333334
+          "avgNs": 3398697048.5833335,
+          "minNs": 3377412417,
+          "p75Ns": 3402992500,
+          "p99Ns": 3423506666,
+          "maxNs": 3437226958,
+          "heapAvgBytes": 673443722
         }
       ]
     },
@@ -508,220 +512,220 @@
       "context": {
         "arch": "arm64-darwin",
         "runtime": "node",
-        "version": "26.5.0",
+        "version": "26.15.0",
         "cpuName": "Apple M4",
-        "cpuGHz": 3.92
+        "cpuGHz": 4
       },
       "cases": [
         {
           "label": "stax-xml EventReaderSync (JS event checksum)",
-          "avgNs": 322491.2315789474,
-          "minNs": 155250,
-          "p75Ns": 359042,
-          "p99Ns": 399084,
-          "maxNs": 430292,
-          "heapAvgBytes": 184590.28442437924
+          "avgNs": 301653.9588785047,
+          "minNs": 147083,
+          "p75Ns": 316667,
+          "p99Ns": 360583,
+          "maxNs": 406541,
+          "heapAvgBytes": 162879.51807228915
         },
         {
           "label": "stax-xml StreamReaderSync (JS event checksum)",
-          "avgNs": 293574.7933194155,
-          "minNs": 161917,
-          "p75Ns": 334917,
-          "p99Ns": 354750,
-          "maxNs": 357750,
-          "heapAvgBytes": 95268.71706263498
+          "avgNs": 260544.7881508079,
+          "minNs": 129500,
+          "p75Ns": 291209,
+          "p99Ns": 308583,
+          "maxNs": 313792,
+          "heapAvgBytes": 91469.67300380228
         },
         {
           "label": "fast-xml-parser XMLParser",
-          "avgNs": 384373.949044586,
-          "minNs": 243375,
-          "p75Ns": 414750,
-          "p99Ns": 488542,
-          "maxNs": 584542,
-          "heapAvgBytes": 779220.6391752578
+          "avgNs": 372938.1068548387,
+          "minNs": 243875,
+          "p75Ns": 402167,
+          "p99Ns": 441750,
+          "maxNs": 476000,
+          "heapAvgBytes": 755247.9804400977
         },
         {
           "label": "txml parse",
-          "avgNs": 66738.31558185404,
-          "minNs": 42125,
-          "p75Ns": 80583,
-          "p99Ns": 100125,
-          "maxNs": 102625,
-          "heapAvgBytes": 84908.752
+          "avgNs": 67146.8952772074,
+          "minNs": 39291,
+          "p75Ns": 77083,
+          "p99Ns": 97208,
+          "maxNs": 109833,
+          "heapAvgBytes": 81646.65838509316
         },
         {
           "label": "xml2js parseString",
-          "avgNs": 472696.68263473053,
-          "minNs": 207958,
-          "p75Ns": 545875,
-          "p99Ns": 592916,
-          "maxNs": 602875,
-          "heapAvgBytes": 558457.2706935123
+          "avgNs": 477535.1770833333,
+          "minNs": 196875,
+          "p75Ns": 547375,
+          "p99Ns": 602125,
+          "maxNs": 620542,
+          "heapAvgBytes": 543150.6181818182
         },
         {
           "label": "sax strict event parser",
-          "avgNs": 370785.4678362573,
-          "minNs": 102084,
-          "p75Ns": 438250,
-          "p99Ns": 475958,
-          "maxNs": 487500,
-          "heapAvgBytes": 394961.3109243697
+          "avgNs": 400236.6084337349,
+          "minNs": 112375,
+          "p75Ns": 445375,
+          "p99Ns": 488125,
+          "maxNs": 500500,
+          "heapAvgBytes": 404310.92872570193
         },
         {
           "label": "saxes event parser",
-          "avgNs": 238263.60638297873,
-          "minNs": 213042,
-          "p75Ns": 237959,
-          "p99Ns": 357417,
-          "maxNs": 376125,
-          "heapAvgBytes": 94838.39145907473
+          "avgNs": 240044.77898550723,
+          "minNs": 216792,
+          "p75Ns": 241959,
+          "p99Ns": 345250,
+          "maxNs": 373417,
+          "heapAvgBytes": 94815.34664246824
         },
         {
           "label": "htmlparser2 xmlMode parser",
-          "avgNs": 334909.2322456814,
-          "minNs": 86959,
-          "p75Ns": 414792,
-          "p99Ns": 433750,
-          "maxNs": 456500,
-          "heapAvgBytes": 294218.224137931
+          "avgNs": 328331.79527559056,
+          "minNs": 89584,
+          "p75Ns": 417292,
+          "p99Ns": 437584,
+          "maxNs": 488000,
+          "heapAvgBytes": 291220.7439824945
         }
       ]
     },
     "stream-size": {
       "id": "stream-size",
       "title": "StreamReaderSync iterable chunk size comparison",
-      "generatedAt": "2026-07-19T09:34:16.070Z",
+      "generatedAt": "2026-12-10T10:36:26.179Z",
       "cases": [
         {
           "label": "StreamReaderSync iterable chunks (1MiB generated chunks)",
-          "avgNs": 19930152.66666666,
-          "minNs": 15615457.999999989,
-          "p75Ns": 27353875.000000004,
-          "p99Ns": 27353875.000000004,
-          "maxNs": 27353875.000000004,
-          "heapAvgBytes": 3042912,
-          "heapBaselineBytes": 8493112,
-          "heapPeakBytes": 12809592,
-          "heapDeltaBytes": 4316480,
-          "rssBaselineBytes": 85196800,
-          "rssPeakBytes": 85966848,
+          "avgNs": 18508847.333333336,
+          "minNs": 14784791.999999996,
+          "p75Ns": 25119124.999999996,
+          "p99Ns": 25119124.999999996,
+          "maxNs": 25119124.999999996,
+          "heapAvgBytes": 2699221.3333333335,
+          "heapBaselineBytes": 8712064,
+          "heapPeakBytes": 12928712,
+          "heapDeltaBytes": 4216648,
+          "rssBaselineBytes": 84721664,
+          "rssPeakBytes": 85491712,
           "rssDeltaBytes": 770048,
           "bytes": 1048620,
           "events": 139818,
           "checksum": 1349859144,
-          "throughputMiBs": 50.17733573825051
+          "throughputMiBs": 54.03048302575308
         },
         {
           "label": "StreamReaderSync iterable chunks (10MiB generated chunks)",
-          "avgNs": 131572431,
-          "minNs": 131265459.00000001,
-          "p75Ns": 131962917,
-          "p99Ns": 131962917,
-          "maxNs": 131962917,
-          "heapAvgBytes": 3969954.6666666665,
-          "heapBaselineBytes": 8475112,
-          "heapPeakBytes": 12442160,
-          "heapDeltaBytes": 3967048,
-          "rssBaselineBytes": 93470720,
-          "rssPeakBytes": 93995008,
-          "rssDeltaBytes": 524288,
+          "avgNs": 122339000.33333331,
+          "minNs": 121404958.99999996,
+          "p75Ns": 124166916.99999999,
+          "p99Ns": 124166916.99999999,
+          "maxNs": 124166916.99999999,
+          "heapAvgBytes": 6315410.666666667,
+          "heapBaselineBytes": 8695232,
+          "heapPeakBytes": 16232192,
+          "heapDeltaBytes": 7536960,
+          "rssBaselineBytes": 84934656,
+          "rssPeakBytes": 93880320,
+          "rssDeltaBytes": 8945664,
           "bytes": 10485780,
           "events": 1398106,
           "checksum": 4191398664,
-          "throughputMiBs": 76.0039090064873
+          "throughputMiBs": 81.74023856856425
         },
         {
           "label": "StreamReaderSync iterable chunks (100MiB generated chunks)",
-          "avgNs": 1259176472.333333,
-          "minNs": 1256311166.9999998,
-          "p75Ns": 1263334500.0000002,
-          "p99Ns": 1263334500.0000002,
-          "maxNs": 1263334500.0000002,
-          "heapAvgBytes": 7035008,
-          "heapBaselineBytes": 8496120,
-          "heapPeakBytes": 15821264,
-          "heapDeltaBytes": 7325144,
-          "rssBaselineBytes": 110444544,
-          "rssPeakBytes": 145211392,
-          "rssDeltaBytes": 34766848,
+          "avgNs": 1174160430.6666665,
+          "minNs": 1168154292.0000002,
+          "p75Ns": 1183893084,
+          "p99Ns": 1183893084,
+          "maxNs": 1183893084,
+          "heapAvgBytes": 12645802.666666666,
+          "heapBaselineBytes": 8714544,
+          "heapPeakBytes": 21549416,
+          "heapDeltaBytes": 12834872,
+          "rssBaselineBytes": 110657536,
+          "rssPeakBytes": 145440768,
+          "rssDeltaBytes": 34783232,
           "bytes": 104857620,
           "events": 13981018,
           "checksum": 2933107464,
-          "throughputMiBs": 79.41700092932963
+          "throughputMiBs": 85.16725352148697
         },
         {
           "label": "StreamReaderSync iterable chunks (1GiB generated chunks)",
-          "avgNs": 13156290861.000002,
-          "minNs": 12678046000,
-          "p75Ns": 13895117792,
-          "p99Ns": 13895117792,
-          "maxNs": 13895117792,
-          "heapAvgBytes": 29676522.666666668,
-          "heapBaselineBytes": 8256536,
-          "heapPeakBytes": 42001840,
-          "heapDeltaBytes": 33745304,
-          "rssBaselineBytes": 75628544,
-          "rssPeakBytes": 145211392,
-          "rssDeltaBytes": 69582848,
+          "avgNs": 11771248778.000002,
+          "minNs": 11338682667,
+          "p75Ns": 12005680667,
+          "p99Ns": 12005680667,
+          "maxNs": 12005680667,
+          "heapAvgBytes": 5800232,
+          "heapBaselineBytes": 8504752,
+          "heapPeakBytes": 19261176,
+          "heapDeltaBytes": 10756424,
+          "rssBaselineBytes": 75202560,
+          "rssPeakBytes": 145555456,
+          "rssDeltaBytes": 70352896,
           "bytes": 1073741880,
           "events": 143165586,
           "checksum": 1039532941,
-          "throughputMiBs": 77.83349153835356
+          "throughputMiBs": 86.99162448419045
         },
         {
           "label": "StreamReaderSync iterable chunks (4GiB generated chunks)",
-          "avgNs": 46691655930.333336,
-          "minNs": 46281608500,
-          "p75Ns": 46691655930.333336,
-          "p99Ns": 47387077208,
-          "maxNs": 47387077208,
-          "heapAvgBytes": 22782768,
-          "heapDeltaBytes": 34126720,
-          "rssDeltaBytes": 81248256,
+          "avgNs": 42668583499.666664,
+          "minNs": 41981247833,
+          "p75Ns": 42668583499.666664,
+          "p99Ns": 43308282791.00001,
+          "maxNs": 43308282791.00001,
+          "heapAvgBytes": 26161664,
+          "heapDeltaBytes": 31224152,
+          "rssDeltaBytes": 81772544,
           "bytes": 4294967340,
           "events": 572662314,
           "checksum": 659690454,
-          "throughputMiBs": 87.72445440943753
+          "throughputMiBs": 95.99568830293296
         }
       ]
     },
     "reader-cross-runtime": {
       "context": {
-        "collectedAt": "2026-07-19T07:35:05.785Z",
+        "collectedAt": "2026-12-10T10:29:37.776Z",
         "fixture": {
           "path": "/Users/senghyunjo/github/stax-xml/packages/benchmark/test-data/runtime-comparison-16mib.xml",
           "sizeBytes": 16777038,
           "contract": "end-to-end file I/O and full pull-reader materialization"
         },
         "environment": {
-          "node": "v26.5.0",
-          "java": "25.0.2",
+          "node": "v26.15.0",
+          "java": "25.0.5",
           "woodstox": "6.7.0",
-          "rust": "1.95.0",
+          "rust": "1.98.1",
           "quickXml": "0.40.1"
         }
       },
       "cases": [
         {
           "label": "stax-xml",
-          "avgNs": 164206791.99999997,
-          "throughputMiBs": 97.43707949651488,
+          "avgNs": 150699832.99999967,
+          "throughputMiBs": 106.17019227865843,
           "events": 967965,
           "checksum": 36104832,
           "runs": 3
         },
         {
           "label": "woodstox",
-          "avgNs": 56252000,
-          "throughputMiBs": 284.43131348168384,
+          "avgNs": 50859125,
+          "throughputMiBs": 314.5911426115113,
           "events": 967965,
           "checksum": 36104832,
           "runs": 3
         },
         {
           "label": "quick-xml",
-          "avgNs": 26773792,
-          "throughputMiBs": 597.592983689859,
+          "avgNs": 28309542,
+          "throughputMiBs": 565.174464707754,
           "events": 967965,
           "checksum": 36104832,
           "runs": 3
@@ -732,34 +736,34 @@
       "id": "converter-parity",
       "title": "Converter compiled batch-plan comparison",
       "context": {
-        "nodeVersion": "26.5.0",
-        "v8Version": "14.6.202.34-node.24",
-        "collectedAt": "2026-07-19T07:37:29.869Z"
+        "nodeVersion": "26.15.0",
+        "v8Version": "14.6.202.34-node.58",
+        "collectedAt": "2026-12-10T10:31:50.627Z"
       },
       "cases": [
         {
           "label": "Manual StreamReaderSync projection",
-          "avgNs": 147493991.79999998,
-          "minNs": 138719207.99999997,
-          "p75Ns": 147493991.79999998,
-          "p99Ns": 160534167.00000003,
-          "maxNs": 160534167.00000003,
-          "heapAvgBytes": 60486628.8,
-          "rssDeltaBytes": 3506176,
-          "throughputMiBs": 108.47957046758947,
+          "avgNs": 143628958.59999996,
+          "minNs": 134874208.99999994,
+          "p75Ns": 143628958.59999996,
+          "p99Ns": 154074999.99999994,
+          "maxNs": 154074999.99999994,
+          "heapAvgBytes": 56348475.2,
+          "rssDeltaBytes": 3561881.6,
+          "throughputMiBs": 111.3987390354452,
           "books": 139458,
           "checksum": -1845341048
         },
         {
           "label": "Converter schema.parseSync(bytes)",
-          "avgNs": 184210250.20000002,
-          "minNs": 179273457.99999988,
-          "p75Ns": 184210250.20000002,
-          "p99Ns": 188849374.9999998,
-          "maxNs": 188849374.9999998,
-          "heapAvgBytes": 63786134.4,
-          "rssDeltaBytes": 3686400,
-          "throughputMiBs": 86.8577338103749,
+          "avgNs": 180690958.19999993,
+          "minNs": 178077250.00000006,
+          "p75Ns": 180690958.19999993,
+          "p99Ns": 183029165.9999998,
+          "maxNs": 183029165.9999998,
+          "heapAvgBytes": 71225414.4,
+          "rssDeltaBytes": 3673292.8,
+          "throughputMiBs": 88.54944949322963,
           "books": 139458,
           "checksum": -1845341048
         }
@@ -771,55 +775,55 @@
       "context": {
         "arch": "arm64-darwin",
         "runtime": "node",
-        "version": "26.5.0",
+        "version": "26.15.0",
         "cpuName": "Apple M4",
         "cpuGHz": 4.01
       },
       "cases": [
         {
           "label": "fast-xml-parser builder",
-          "avgNs": 99244.83566433567,
-          "minNs": 93459,
-          "p75Ns": 100667,
-          "p99Ns": 109667,
-          "maxNs": 116583,
-          "heapAvgBytes": 82771
+          "avgNs": 98358.07650273223,
+          "minNs": 91083,
+          "p75Ns": 99375,
+          "p99Ns": 117666,
+          "maxNs": 215459,
+          "heapAvgBytes": 82781.58408679928
         },
         {
           "label": "stax-xml writer",
-          "avgNs": 139526.61384335154,
-          "minNs": 129917,
-          "p75Ns": 140917,
-          "p99Ns": 195667,
-          "maxNs": 226250,
-          "heapAvgBytes": 242197.73913043478
+          "avgNs": 128354.88821138212,
+          "minNs": 115709,
+          "p75Ns": 131167,
+          "p99Ns": 172833,
+          "maxNs": 190167,
+          "heapAvgBytes": 78595.12550607287
         },
         {
           "label": "stax-xml writer sync",
-          "avgNs": 8684.327083812259,
-          "minNs": 8494.62890625,
-          "p75Ns": 8749.287841796875,
-          "p99Ns": 8800.455810546875,
-          "maxNs": 8805.6435546875,
-          "heapAvgBytes": 5429.0758634868425
+          "avgNs": 5803.894658203125,
+          "minNs": 5545.450927734375,
+          "p75Ns": 5833.465576171875,
+          "p99Ns": 6257.0595703125,
+          "maxNs": 6327.931640625,
+          "heapAvgBytes": 359.8610026041667
         },
         {
           "label": "stax-xml writer sync sink",
-          "avgNs": 11055.615938627949,
-          "minNs": 10882.741210952401,
-          "p75Ns": 11131.64257811755,
-          "p99Ns": 11187.0522461012,
-          "maxNs": 11218.973876968026,
-          "heapAvgBytes": 6910.497591145833
+          "avgNs": 74541.10536398468,
+          "minNs": 68834,
+          "p75Ns": 75584,
+          "p99Ns": 89666,
+          "maxNs": 92208,
+          "heapAvgBytes": 28427.634980988594
         },
         {
           "label": "xml2js builder",
-          "avgNs": 157957.0968342076,
-          "minNs": 142292,
-          "p75Ns": 159791.99996948242,
-          "p99Ns": 185833,
-          "maxNs": 198708.00003051758,
-          "heapAvgBytes": 128870.16635859519
+          "avgNs": 163024.0118811881,
+          "minNs": 140167,
+          "p75Ns": 166208,
+          "p99Ns": 196625,
+          "maxNs": 215083,
+          "heapAvgBytes": 128678.14173228346
         }
       ]
     },
@@ -829,46 +833,46 @@
       "context": {
         "arch": "arm64-darwin",
         "runtime": "node",
-        "version": "26.5.0",
+        "version": "26.15.0",
         "cpuName": "Apple M4",
-        "cpuGHz": 4
+        "cpuGHz": 3.97
       },
       "cases": [
         {
           "label": "fast-xml-parser builder (big.json)",
-          "avgNs": 17709031.11110869,
-          "minNs": 13985374.999969482,
-          "p75Ns": 18888666,
-          "p99Ns": 19446292,
-          "maxNs": 19493499.999969482,
-          "heapAvgBytes": 26359049.19402985
+          "avgNs": 17670779.80952381,
+          "minNs": 14914958,
+          "p75Ns": 18942166,
+          "p99Ns": 19718459,
+          "maxNs": 19780500,
+          "heapAvgBytes": 26329806.208955225
         },
         {
           "label": "stax-xml writer sync (big.json)",
-          "avgNs": 13654927.441555668,
-          "minNs": 9762792.000030518,
-          "p75Ns": 17475999.999969482,
-          "p99Ns": 17655833.999969482,
-          "maxNs": 17751166.999969482,
-          "heapAvgBytes": 10577884.543209877
+          "avgNs": 6445072.249998844,
+          "minNs": 2814125,
+          "p75Ns": 10187042,
+          "p99Ns": 10452959,
+          "maxNs": 10510375,
+          "heapAvgBytes": 11104146.294117646
         },
         {
           "label": "stax-xml writer sync sink (big.json)",
-          "avgNs": 10869190.206521075,
-          "minNs": 6789792.000030518,
-          "p75Ns": 14869499.999969482,
-          "p99Ns": 15241874.999938965,
-          "maxNs": 15252459,
-          "heapAvgBytes": 5831924.666666667
+          "avgNs": 7866498.589744894,
+          "minNs": 4014500,
+          "p75Ns": 11414042.000030518,
+          "p99Ns": 11880458.999938965,
+          "maxNs": 11938833.000030518,
+          "heapAvgBytes": 11869897.123966942
         },
         {
           "label": "stax-xml writer (big.json)",
-          "avgNs": 33413072.599997383,
-          "minNs": 31864750.000030518,
-          "p75Ns": 34415125,
-          "p99Ns": 34679708,
-          "maxNs": 34694417,
-          "heapAvgBytes": 15698817.23076923
+          "avgNs": 19640547.660716467,
+          "minNs": 16561791.000030518,
+          "p75Ns": 22239999.999969482,
+          "p99Ns": 22563041.999969482,
+          "maxNs": 22621209.000030518,
+          "heapAvgBytes": 5505522
         }
       ]
     },
@@ -878,91 +882,91 @@
       "context": {
         "arch": "arm64-darwin",
         "runtime": "node",
-        "version": "26.5.0",
+        "version": "26.15.0",
         "cpuName": "Apple M4",
-        "cpuGHz": 3.98
+        "cpuGHz": 4
       },
       "cases": [
         {
           "label": "async writer (1K elements)",
-          "avgNs": 4576252.556122449,
-          "minNs": 3703916,
-          "p75Ns": 4726209,
-          "p99Ns": 4975666,
-          "maxNs": 5028041,
-          "heapAvgBytes": 15088232.68
+          "avgNs": 3344016.2918445766,
+          "minNs": 2281625,
+          "p75Ns": 3508457.9999694824,
+          "p99Ns": 3688667.0000305176,
+          "maxNs": 3735750,
+          "heapAvgBytes": 4703847.358649789
         },
         {
           "label": "sync writer (1K elements)",
-          "avgNs": 2047431.3662420383,
-          "minNs": 1293958,
-          "p75Ns": 2168292,
-          "p99Ns": 2258792,
-          "maxNs": 2278084,
-          "heapAvgBytes": 3698098.540880503
+          "avgNs": 1992479.1645181964,
+          "minNs": 1246292,
+          "p75Ns": 2121625.0000305176,
+          "p99Ns": 2237959,
+          "maxNs": 2277875.0000305176,
+          "heapAvgBytes": 2572064.3566878983
         },
         {
           "label": "sync writer sink in-memory (1K elements)",
-          "avgNs": 2391775.2807017546,
-          "minNs": 1528958,
-          "p75Ns": 2504792,
-          "p99Ns": 2779291,
-          "maxNs": 2846916,
-          "heapAvgBytes": 3807136.0553633217
+          "avgNs": 2256372.3139926535,
+          "minNs": 1372917.0000305176,
+          "p75Ns": 2414374.9999694824,
+          "p99Ns": 2521332.9999694824,
+          "maxNs": 2525792,
+          "heapAvgBytes": 2660458.585858586
         },
         {
           "label": "async writer (5K elements)",
-          "avgNs": 16778737.898550726,
-          "minNs": 14510167,
-          "p75Ns": 17659375,
-          "p99Ns": 18653541,
-          "maxNs": 18841000,
-          "heapAvgBytes": 7828152.438356165
+          "avgNs": 11809161.720430436,
+          "minNs": 7971958.999969482,
+          "p75Ns": 12561000,
+          "p99Ns": 13750667.000030518,
+          "maxNs": 13947958,
+          "heapAvgBytes": 23085856.98969072
         },
         {
           "label": "sync writer (5K elements)",
-          "avgNs": 6324900.864516129,
-          "minNs": 3771333,
-          "p75Ns": 6984625,
-          "p99Ns": 9082458,
-          "maxNs": 9215166,
-          "heapAvgBytes": 18486671.094339624
+          "avgNs": 5765745.707317073,
+          "minNs": 2639583,
+          "p75Ns": 6972333,
+          "p99Ns": 8698917,
+          "maxNs": 8813083,
+          "heapAvgBytes": 12775842.666666666
         },
         {
           "label": "sync writer sink in-memory (5K elements)",
-          "avgNs": 7777982.436090225,
-          "minNs": 4453667,
-          "p75Ns": 8828708,
-          "p99Ns": 10331209,
-          "maxNs": 10359458,
-          "heapAvgBytes": 18885718.01459854
+          "avgNs": 7429600.5,
+          "minNs": 4102833,
+          "p75Ns": 8443583,
+          "p99Ns": 9325000,
+          "maxNs": 9569208,
+          "heapAvgBytes": 13295826.971428571
         },
         {
           "label": "async writer (10K elements)",
-          "avgNs": 29201651.463414636,
-          "minNs": 22910917,
-          "p75Ns": 31453292,
-          "p99Ns": 32656917,
-          "maxNs": 33523875,
-          "heapAvgBytes": 13797694.933333334
+          "avgNs": 20136347.03448276,
+          "minNs": 15954125,
+          "p75Ns": 20962834,
+          "p99Ns": 23115291,
+          "maxNs": 23406834,
+          "heapAvgBytes": 11264352.774193548
         },
         {
           "label": "sync writer (10K elements)",
-          "avgNs": 14630340.794871794,
-          "minNs": 11083542,
-          "p75Ns": 16224791,
-          "p99Ns": 17785833,
-          "maxNs": 17788750,
-          "heapAvgBytes": 9470800.878048781
+          "avgNs": 9485291.603603603,
+          "minNs": 5301750,
+          "p75Ns": 11793625,
+          "p99Ns": 14366959,
+          "maxNs": 14486875,
+          "heapAvgBytes": 24722437.07826087
         },
         {
           "label": "sync writer sink in-memory (10K elements)",
-          "avgNs": 12339843.5,
-          "minNs": 9859125,
-          "p75Ns": 15259041,
-          "p99Ns": 15541250,
-          "maxNs": 15676375,
-          "heapAvgBytes": 3883737.1914893617
+          "avgNs": 10770047.11,
+          "minNs": 5938333,
+          "p75Ns": 14086292,
+          "p99Ns": 15677416,
+          "maxNs": 15688917,
+          "heapAvgBytes": 25928644.53846154
         }
       ]
     },
@@ -972,72 +976,72 @@
       "context": {
         "arch": "arm64-darwin",
         "runtime": "node",
-        "version": "26.5.0",
+        "version": "26.15.0",
         "cpuName": "Apple M4",
         "cpuGHz": 2.4
       },
       "cases": [
         {
           "label": "async writer memory WritableStream",
-          "avgNs": 10917028334,
-          "minNs": 10917028334,
-          "p75Ns": 10917028334,
-          "p99Ns": 10917028334,
-          "maxNs": 10917028334,
-          "heapAvgBytes": 78869392,
-          "rssPeakBytes": 194330624,
+          "avgNs": 7017535666,
+          "minNs": 7017535666,
+          "p75Ns": 7017535666,
+          "p99Ns": 7017535666,
+          "maxNs": 7017535666,
+          "heapAvgBytes": 59336384,
+          "rssPeakBytes": 164560896,
           "bytesWritten": 1073787352,
           "records": 1164225,
-          "throughputMiBs": 93.80239636229538,
+          "throughputMiBs": 145.926357573895,
           "targetBytes": 1073741824
         },
         {
           "label": "sync writer sink memory",
-          "avgNs": 5256555209,
-          "minNs": 5256555209,
-          "p75Ns": 5256555209,
-          "p99Ns": 5256555209,
-          "maxNs": 5256555209,
-          "heapAvgBytes": 73224472,
-          "rssPeakBytes": 194789376,
+          "avgNs": 3645911625.0000005,
+          "minNs": 3645911625.0000005,
+          "p75Ns": 3645911625.0000005,
+          "p99Ns": 3645911625.0000005,
+          "maxNs": 3645911625.0000005,
+          "heapAvgBytes": 61955536,
+          "rssPeakBytes": 164773888,
           "bytesWritten": 1073787352,
           "records": 1164225,
-          "throughputMiBs": 194.8126440546013,
+          "throughputMiBs": 280.87444903009055,
           "targetBytes": 1073741824
         },
         {
           "label": "async writer temp file",
-          "avgNs": 11361550167.000002,
-          "minNs": 11361550167.000002,
-          "p75Ns": 11361550167.000002,
-          "p99Ns": 11361550167.000002,
-          "maxNs": 11361550167.000002,
-          "heapAvgBytes": 39339712,
-          "rssPeakBytes": 189923328,
+          "avgNs": 9083192542,
+          "minNs": 9083192542,
+          "p75Ns": 9083192542,
+          "p99Ns": 9083192542,
+          "maxNs": 9083192542,
+          "heapAvgBytes": 39452016,
+          "rssPeakBytes": 165347328,
           "bytesWritten": 1073787352,
           "records": 1164225,
-          "throughputMiBs": 90.13236783996653,
+          "throughputMiBs": 112.74047248796911,
           "targetBytes": 1073741824
         },
         {
           "label": "sync writer sink temp file",
-          "avgNs": 5307664166.999999,
-          "minNs": 5307664166.999999,
-          "p75Ns": 5307664166.999999,
-          "p99Ns": 5307664166.999999,
-          "maxNs": 5307664166.999999,
-          "heapAvgBytes": 73975728,
-          "rssPeakBytes": 190103552,
+          "avgNs": 4978688333.000002,
+          "minNs": 4978688333.000002,
+          "p75Ns": 4978688333.000002,
+          "p99Ns": 4978688333.000002,
+          "maxNs": 4978688333.000002,
+          "heapAvgBytes": 59781816,
+          "rssPeakBytes": 164839424,
           "bytesWritten": 1073787352,
           "records": 1164225,
-          "throughputMiBs": 192.93673952681294,
+          "throughputMiBs": 205.6853834566545,
           "targetBytes": 1073741824
         }
       ]
     },
     "writer-cross-runtime": {
       "context": {
-        "collectedAt": "2026-07-19T07:38:18.606Z",
+        "collectedAt": "2026-12-10T10:32:19.987Z",
         "workload": {
           "records": 12798,
           "outputBytes": 10775015,
@@ -1045,37 +1049,37 @@
           "generator": "writer-cross-runtime.mjs"
         },
         "environment": {
-          "node": "v26.5.0",
+          "node": "v26.15.0",
           "platform": "darwin",
           "arch": "arm64",
           "cpu": "Apple M4",
-          "java": "25.0.2",
+          "java": "25.0.5",
           "woodstox": "6.7.0",
-          "rust": "1.95.0",
+          "rust": "1.98.1",
           "quickXml": "0.40.1"
         }
       },
       "cases": [
         {
           "label": "stax-xml",
-          "avgNs": 68928917,
-          "throughputMiBs": 149.07901518882255,
+          "avgNs": 40380042.00000001,
+          "throughputMiBs": 254.47856305825755,
           "bytes": 10775015,
           "records": 12798,
           "runs": 3
         },
         {
           "label": "woodstox",
-          "avgNs": 96457125,
-          "throughputMiBs": 106.532877,
+          "avgNs": 78732083,
+          "throughputMiBs": 130.516743,
           "bytes": 10775015,
           "records": 12798,
           "runs": 3
         },
         {
           "label": "quick-xml",
-          "avgNs": 55283041,
-          "throughputMiBs": 185.877167,
+          "avgNs": 29315166,
+          "throughputMiBs": 350.530339,
           "bytes": 10775015,
           "records": 12798,
           "runs": 3

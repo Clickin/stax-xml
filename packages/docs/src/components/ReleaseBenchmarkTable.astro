@@ -3,6 +3,8 @@ import runtimeMatrixV100 from '../data/benchmarks/v1.0.0/runtime-matrix.json';
 import streamReader4GiBV100 from '../data/benchmarks/v1.0.0/stream-reader-4gb.json';
 import runtimeMatrixV110 from '../data/benchmarks/v1.1.0/runtime-matrix.json';
 import streamReader4GiBV110 from '../data/benchmarks/v1.1.0/stream-reader-4gb.json';
+import runtimeMatrixV12 from '../data/benchmarks/v1.2/runtime-matrix.json';
+import streamReader4GiBV12 from '../data/benchmarks/v1.2/stream-reader-4gb.json';
 
 type Kind = 'runtime' | 'stream4gib';
 type Locale = 'en' | 'ko';
@@ -17,15 +19,19 @@ const benchmarkData = {
     runtimeMatrix: runtimeMatrixV110,
     streamReader4GiB: streamReader4GiBV110,
   },
+  'v1.2': {
+    runtimeMatrix: runtimeMatrixV12,
+    streamReader4GiB: streamReader4GiBV12,
+  },
 } as const;
 
-const { kind, locale = 'en', version = 'v1.1.0', runtimes } = Astro.props as {
+const { kind, locale = 'en', version = 'v1.2', runtimes } = Astro.props as {
   kind: Kind;
   locale?: Locale;
   version?: BenchmarkVersion;
   runtimes?: readonly string[];
 };
-const { runtimeMatrix, streamReader4GiB } = benchmarkData[version] ?? benchmarkData['v1.1.0'];
+const { runtimeMatrix, streamReader4GiB } = benchmarkData[version] ?? benchmarkData['v1.2'];
 
 const headings = {
   en: {

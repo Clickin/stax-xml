@@ -1,0 +1,131 @@
+{
+  "generatedAt": "2026-12-10T10:32:16.060Z",
+  "context": {
+    "arch": "arm64-darwin",
+    "runtime": "node",
+    "version": "26.15.0",
+    "cpuName": "Apple M4",
+    "cpuGHz": 2.4
+  },
+  "targetBytes": 1073741824,
+  "prettyPrint": true,
+  "probeEvery": 2048,
+  "results": [
+    {
+      "label": "async writer memory WritableStream",
+      "kind": "async",
+      "records": 1164225,
+      "bytesWritten": 1073787352,
+      "elapsedMs": 7017.535666,
+      "throughputMiBs": 145.926357573895,
+      "memoryBefore": {
+        "rss": 58507264,
+        "heapTotal": 6438912,
+        "heapUsed": 4588232,
+        "external": 2144774,
+        "arrayBuffers": 138287
+      },
+      "memoryAfter": {
+        "rss": 164560896,
+        "heapTotal": 87441408,
+        "heapUsed": 47470560,
+        "external": 4537414,
+        "arrayBuffers": 2432047
+      },
+      "memoryPeak": {
+        "rss": 164560896,
+        "heapTotal": 96878592,
+        "heapUsed": 59336384,
+        "external": 4865094,
+        "arrayBuffers": 2759727
+      }
+    },
+    {
+      "label": "sync writer sink memory",
+      "kind": "sync-sink",
+      "records": 1164225,
+      "bytesWritten": 1073787352,
+      "elapsedMs": 3645.9116250000006,
+      "throughputMiBs": 280.87444903009055,
+      "memoryBefore": {
+        "rss": 164560896,
+        "heapTotal": 81412096,
+        "heapUsed": 5186160,
+        "external": 4537414,
+        "arrayBuffers": 138287
+      },
+      "memoryAfter": {
+        "rss": 164773888,
+        "heapTotal": 96878592,
+        "heapUsed": 56172600,
+        "external": 2243654,
+        "arrayBuffers": 138287
+      },
+      "memoryPeak": {
+        "rss": 164773888,
+        "heapTotal": 96878592,
+        "heapUsed": 61955536,
+        "external": 4537414,
+        "arrayBuffers": 138287
+      }
+    },
+    {
+      "label": "async writer temp file",
+      "kind": "async",
+      "records": 1164225,
+      "bytesWritten": 1073787352,
+      "elapsedMs": 9083.192542,
+      "throughputMiBs": 112.74047248796911,
+      "memoryBefore": {
+        "rss": 164773888,
+        "heapTotal": 82198528,
+        "heapUsed": 5148928,
+        "external": 2243654,
+        "arrayBuffers": 138287
+      },
+      "memoryAfter": {
+        "rss": 150863872,
+        "heapTotal": 80887808,
+        "heapUsed": 16327512,
+        "external": 3158589,
+        "arrayBuffers": 1055791
+      },
+      "memoryPeak": {
+        "rss": 165347328,
+        "heapTotal": 82460672,
+        "heapUsed": 39452016,
+        "external": 4537414,
+        "arrayBuffers": 2432047
+      }
+    },
+    {
+      "label": "sync writer sink temp file",
+      "kind": "sync-sink",
+      "records": 1164225,
+      "bytesWritten": 1073787352,
+      "elapsedMs": 4978.688333000002,
+      "throughputMiBs": 205.6853834566545,
+      "memoryBefore": {
+        "rss": 150863872,
+        "heapTotal": 78266368,
+        "heapUsed": 4248568,
+        "external": 3158589,
+        "arrayBuffers": 203823
+      },
+      "memoryAfter": {
+        "rss": 164839424,
+        "heapTotal": 96354304,
+        "heapUsed": 49696208,
+        "external": 2306621,
+        "arrayBuffers": 203823
+      },
+      "memoryPeak": {
+        "rss": 164839424,
+        "heapTotal": 96354304,
+        "heapUsed": 59781816,
+        "external": 3158589,
+        "arrayBuffers": 203823
+      }
+    }
+  ]
+}

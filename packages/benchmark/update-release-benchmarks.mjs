@@ -823,21 +823,24 @@ function renderTable(headers, rows) {
   ].join('\n');
 }
 
+const PARSER_FIXTURE_PATHS = {
+  'parser-2kb': ASSET_PATHS.complex,
+  'parser-4kb': ASSET_PATHS.books,
+  'parser-13mb': ASSET_PATHS.midsize,
+  'parser-98mb': ASSET_PATHS.large,
+};
+
 function renderParserTable(summary, suiteId) {
-  const fixtureBytes = {
-    'parser-2kb': statSync(ASSET_PATHS.complex).size,
-    'parser-4kb': statSync(ASSET_PATHS.books).size,
-    'parser-13mb': statSync(ASSET_PATHS.midsize).size,
-    'parser-98mb': statSync(ASSET_PATHS.large).size,
-  }[suiteId];
+  const fixtureBytes =
+    summary.suites[suiteId]?.context?.fixtureBytes ?? statSync(PARSER_FIXTURE_PATHS[suiteId]).size;
   const cases = summary.suites[suiteId]?.cases ?? [];
   return renderTable(
-    ['Library', 'Average', 'MB/s', 'Ops/sec', 'Heap'],
+    ['Library', 'Average', 'MiB/s', 'Ops/sec', 'Heap'],
     cases.map((stats) => {
       return [
         stats.label,
         formatDuration(stats.avgNs),
-        stats.avgNs ? `${((fixtureBytes / 1e6) / (stats.avgNs / 1e9)).toFixed(2)} MB/s` : 'n/a',
+        stats.avgNs ? `${((fixtureBytes / 1024 ** 2) / (stats.avgNs / 1e9)).toFixed(2)} MiB/s` : 'n/a',
         formatOps(stats.avgNs),
         formatMemory(stats?.heapAvgBytes),
       ];
@@ -1103,6 +1106,9 @@ async function main() {
     'writer-1gb': normalizeWriter1GiBSuiteFromFile(writer1GiBRawPath),
     'writer-cross-runtime': normalizeWriterCrossRuntimeSuite(writerCrossRuntime),
   };
+  for (const [suiteId, assetPath] of Object.entries(PARSER_FIXTURE_PATHS)) {
+    suites[suiteId].context.fixtureBytes = statSync(assetPath).size;
+  }
 
   const summary = {
     generatedAt,
