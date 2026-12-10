@@ -62,7 +62,7 @@ interface EventReaderSyncOptions {
 
 첫 event는 `START_DOCUMENT`, 마지막 event는 `END_DOCUMENT`입니다.
 `Iterable<AnyXmlEvent>`와 `Iterator<AnyXmlEvent>`를 모두 구현합니다. `for...of`를
-중단하면 `return()`이 input iterator를 반환합니다. Manual loop를 일찍 끝낼 때는
+중단하면 `return()`이 호출되어 입력 iterator를 해제합니다. Manual loop를 일찍 끝낼 때는
 `reader.return()`을 호출하세요.
 
 반환된 event와 attribute는 reader가 진행된 뒤에도 안정적입니다.

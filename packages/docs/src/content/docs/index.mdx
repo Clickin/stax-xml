@@ -37,7 +37,7 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
 
 v1.2 speeds up the existing APIs without changing them. Writers validate and
 escape text in one pass and skip namespace planning for plain elements. Readers
-scan names with an ASCII table and scan long text spans natively. The converter
+scan names with an ASCII table and scan long text spans with the JS engine's built-in character-class search. The converter
 reads attributes directly from cursor and event input. Release numbers, including
 parser throughput in MiB/s, are on the benchmarks page.
 

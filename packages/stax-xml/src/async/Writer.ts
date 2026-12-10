@@ -56,9 +56,9 @@ export class Writer {
     });
     this.bufferSize = Math.max(1, options.bufferSize ?? 16 * 1024);
     const threshold = options.flushThreshold ?? 0.8;
-    this.flushThreshold = Math.max(
-      1,
-      Math.floor(threshold <= 1 ? this.bufferSize * threshold : threshold),
+    this.flushThreshold = Math.min(
+      this.bufferSize,
+      Math.max(1, Math.floor(threshold <= 1 ? this.bufferSize * threshold : threshold)),
     );
     this.enableAutoFlush = options.enableAutoFlush ?? true;
     this.buffer = new Uint8Array(this.bufferSize);
@@ -87,13 +87,13 @@ export class Writer {
   private bufferSync(text: string): boolean {
     const limit = this.enableAutoFlush ? this.flushThreshold : this.bufferSize;
     if (this.textSink) {
-      if (this.textBuffer.length + text.length >= limit) return false;
+      if (!(this.textBuffer.length + text.length < limit)) return false;
       this.textBuffer += text;
       this.bufferPosition = this.textBuffer.length;
       return true;
     }
     // UTF-8 needs at most 3 bytes per UTF-16 code unit.
-    if (this.bufferPosition + text.length * 3 >= limit) return false;
+    if (!(this.bufferPosition + text.length * 3 < limit)) return false;
     this.bufferPosition += this.encoder.encodeInto(
       text,
       this.buffer.subarray(this.bufferPosition),

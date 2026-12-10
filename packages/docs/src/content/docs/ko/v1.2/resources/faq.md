@@ -64,10 +64,10 @@ addon, Wasm parser module, backend selection mode를 사용하지 않습니다.
 
 ### 어떤 reader부터 시작해야 하나요?
 
-`ReadableStream<Uint8Array>` 입력에서 ergonomic event object가 필요하면
+`ReadableStream<Uint8Array>` 입력에서 사용하기 편한 event 객체가 필요하면
 `EventReader`를 사용하세요.
 
-인메모리 XML string에서 ergonomic event object가 필요하면 `EventReaderSync`를
+인메모리 XML string에서 사용하기 편한 event 객체가 필요하면 `EventReaderSync`를
 사용하세요.
 
 String 또는 byte input 위에서 더 낮은 overhead의 동기 순회가 필요하면
@@ -112,7 +112,7 @@ converter를 사용하세요.
 ### 대용량 파일은 어떻게 처리하나요?
 
 I/O boundary는 streaming으로 유지하세요. 읽기 쉬운 async API에는 `EventReader`,
-낮은 allocation의 current-token API에는 `StreamReader`를 사용합니다. 호출자가
+할당을 줄인 current-token API에는 `StreamReader`를 사용합니다. 호출자가
 synchronous byte source를 이미 가지고 있다면 `StreamReaderSync`를 사용하세요.
 
 ### XML은 어떻게 작성하나요?

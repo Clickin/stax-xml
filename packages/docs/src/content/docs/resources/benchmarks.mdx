@@ -127,10 +127,10 @@ delimiters, recover tokens across chunk boundaries, or discover names, text, and
 attributes from incoming bytes. That is why the sync file writer can land in the
 same broad throughput class as native writers in other runtimes.
 
-That historical reader row is CPU-bound parsing. The 1 GiB fixture uses generated
+`StreamReaderSync` is a CPU-bound parsing path. The current 1 GiB row uses generated
 byte batches rather than disk I/O, so storage speed is not the limiter. The
 reader must scan every byte, classify markup versus text, maintain XML state,
-build event batches, keep the accessor API stable, and decode/materialize
+keep the accessor API stable, and decode/materialize
 JavaScript strings for names, text, and attributes when the consumer asks for
 them. The main restriction is pure-JavaScript byte scanning plus UTF-8 span
 decoding/string materialization under a stable StAX API. Native parsers such as

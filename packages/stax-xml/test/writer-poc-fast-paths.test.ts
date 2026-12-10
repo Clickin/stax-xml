@@ -76,4 +76,33 @@ describe('writer fast paths', () => {
     expect(out.join('')).toBe('<ab>xy</ab>');
     expect(out.length).toBeGreaterThan(1);
   });
+
+  describe.each([true, false])('flushThreshold larger than bufferSize (enableAutoFlush: %s)', (enableAutoFlush) => {
+    it.each([
+      ['ASCII', 'abcdefghij'.repeat(40)],
+      ['multibyte UTF-8', ('가나다' + ch(0xd83d, 0xde00) + 'é').repeat(40)],
+    ])('does not truncate %s text', async (_name, value) => {
+      const { stream, text } = collect();
+      const writer = new Writer(stream, { bufferSize: 16, flushThreshold: 100, enableAutoFlush });
+      await writer.writeStartElement('r');
+      await writer.writeCharacters(value);
+      await writer.writeEndElement();
+      await writer.writeEndDocument();
+      await writer.close();
+      expect(text()).toBe('<r>' + value + '</r>');
+    });
+
+    it.each([
+      ['ASCII', 'abcdefghijklmnopqrstuvwxyz'],
+      ['multibyte UTF-8', '가나다라마바사아자차'],
+    ])('does not truncate medium %s chunks that exceed the buffer but not the threshold', async (_name, chunk) => {
+      const { stream, text } = collect();
+      const writer = new Writer(stream, { bufferSize: 16, flushThreshold: 100, enableAutoFlush });
+      await writer.writeStartElement('r');
+      for (let i = 0; i < 5; i++) await writer.writeCharacters(chunk);
+      await writer.writeEndElement();
+      await writer.writeEndDocument();
+      expect(text()).toBe('<r>' + chunk.repeat(5) + '</r>');
+    });
+  });
 });

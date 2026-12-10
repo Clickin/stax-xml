@@ -99,9 +99,9 @@ for (const event of reader) {
 }
 ```
 
-알려진 XML-to-object output에는 `stax-xml/converter`를 우선 사용하세요.
-Allocation-sensitive traversal에는 동기 string/byte input용 `StreamReaderSync`
-또는 비동기 byte input용 `StreamReader`를 사용합니다.
+출력할 객체 구조를 미리 알고 있다면 `stax-xml/converter`를 우선 사용하세요.
+메모리 할당에 민감한 순회에는 동기 문자열/바이트 입력용 `StreamReaderSync`
+또는 비동기 바이트 입력용 `StreamReader`를 사용하세요.
 
 ## 다음 단계
 

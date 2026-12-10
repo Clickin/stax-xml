@@ -1,12 +1,25 @@
 ---
 import benchmarkV100 from '../data/benchmarks/v1.0.0/writer-cross-runtime.json';
 import benchmarkV110 from '../data/benchmarks/v1.1.0/writer-cross-runtime.json';
+import benchmarkV12 from '../data/benchmarks/v1.2/writer-cross-runtime.json';
 
-const { locale = 'en', version = 'v1.1.0' } = Astro.props as {
+const benchmarks = {
+  'v1.0.0': benchmarkV100,
+  'v1.1.0': benchmarkV110,
+  'v1.2': benchmarkV12,
+} as const;
+type BenchmarkVersion = keyof typeof benchmarks;
+const LATEST_VERSION: BenchmarkVersion = 'v1.2';
+
+const { locale = 'en', version } = Astro.props as {
   locale?: 'en' | 'ko';
-  version?: 'v1.0.0' | 'v1.1.0';
+  version?: BenchmarkVersion;
 };
-const benchmark = version === 'v1.0.0' ? benchmarkV100 : benchmarkV110;
+// Archived pages live under /vX.Y[.Z]/; use that snapshot unless a version is passed.
+const pathVersion = Astro.url.pathname
+  .split('/')
+  .find((segment) => segment in benchmarks) as BenchmarkVersion | undefined;
+const benchmark = benchmarks[version ?? pathVersion ?? LATEST_VERSION];
 
 const labels = {
   'stax-xml': `stax-xml WriterSyncSink (${benchmark.environment.node})`,

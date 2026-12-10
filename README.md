@@ -31,7 +31,7 @@ So we moved the native experiments out of this package and focused `stax-xml` on
 ### Install
 
 ```bash
-npm install stax-xml # or pnpm, yarn, bun whatever you prefer
+npm install stax-xml # or pnpm, yarn, bun
 ```
 
 `stax-xml` is ESM-only.

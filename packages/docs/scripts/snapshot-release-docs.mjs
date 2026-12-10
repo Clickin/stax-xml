@@ -75,7 +75,7 @@ function currentGitCommit() {
   }
 
   try {
-    const gitDir = resolveGitDir(join(repoRoot, '.git'));
+    const { gitDir, commonDir } = resolveGitDir(join(repoRoot, '.git'));
     const head = readFileSync(join(gitDir, 'HEAD'), 'utf8').trim();
 
     if (!head.startsWith('ref: ')) {
@@ -83,12 +83,12 @@ function currentGitCommit() {
     }
 
     const ref = head.slice('ref: '.length);
-    const looseRefPath = join(gitDir, ref);
+    const looseRefPath = join(commonDir, ref);
     if (existsSync(looseRefPath)) {
       return readFileSync(looseRefPath, 'utf8').trim();
     }
 
-    const packedRefsPath = join(gitDir, 'packed-refs');
+    const packedRefsPath = join(commonDir, 'packed-refs');
     if (!existsSync(packedRefsPath)) return null;
 
     for (const line of readFileSync(packedRefsPath, 'utf8').split(/\r?\n/)) {
@@ -106,7 +106,7 @@ function currentGitCommit() {
 }
 
 function resolveGitDir(gitPath) {
-  if (statSync(gitPath).isDirectory()) return gitPath;
+  if (statSync(gitPath).isDirectory()) return { gitDir: gitPath, commonDir: gitPath };
 
   const gitFile = readFileSync(gitPath, 'utf8').trim();
   const prefix = 'gitdir: ';
@@ -114,7 +114,10 @@ function resolveGitDir(gitPath) {
     throw new Error(`Unsupported .git file format: ${gitPath}`);
   }
 
-  return resolve(repoRoot, gitFile.slice(prefix.length));
+  const gitDir = resolve(dirname(gitPath), gitFile.slice(prefix.length));
+  const commonDirPath = join(gitDir, 'commondir');
+  if (!existsSync(commonDirPath)) return { gitDir, commonDir: gitDir };
+  return { gitDir, commonDir: resolve(gitDir, readFileSync(commonDirPath, 'utf8').trim()) };
 }
 
 function repoRelativePath(filePath) {

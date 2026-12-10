@@ -30,6 +30,11 @@ const benchmarkSnapshots = import.meta.glob('../data/benchmarks/*/latest-summary
   import: 'default',
 }) as Record<string, typeof latestSummary>;
 
+const benchmarkManifests = import.meta.glob('../data/benchmarks/*/manifest.json', {
+  eager: true,
+  import: 'default',
+}) as Record<string, { gitCommit?: string | null }>;
+
 function inferBenchmarkVersion(pathname: string) {
   return pathname
     .split('/')

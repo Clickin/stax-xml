@@ -23,7 +23,7 @@ hero:
   tagline: JavaScript & TypeScript용 고성능 스트리밍 XML 파서 - 유니버설 플랫폼 지원
   actions:
     - text: 빠른 시작 가이드
-      link: ./guide/getting-started/
+      link: /stax-xml/ko/v1.2/guide/getting-started/
       icon: right-arrow
       variant: primary
     - text: GitHub에서 보기
@@ -38,8 +38,8 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
 
 v1.2는 기존 API를 바꾸지 않고 처리 속도를 높였습니다. Writer는 문자 검증과
 이스케이프를 한 번에 처리하고, 단순 요소에서는 namespace 계획 단계를 건너뜁니다.
-Reader는 이름을 ASCII 표로 스캔하고 긴 텍스트 구간을 네이티브 스캔으로 처리합니다.
-Converter는 cursor와 event 입력에서 속성을 직접 읽습니다. parser 처리량(MiB/s)을
+Reader는 이름을 ASCII 표로 스캔하고 긴 텍스트 구간은 JS 엔진 내장 문자 클래스 검색으로 처리합니다.
+Converter는 cursor와 event 입력에서 속성을 직접 읽습니다. 파서 처리량(MiB/s)을
 포함한 릴리스 수치는 벤치마크 페이지에 있습니다.
 
 [v1.2 벤치마크 보기 →](/stax-xml/ko/resources/benchmarks/)

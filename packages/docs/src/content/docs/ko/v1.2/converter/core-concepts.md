@@ -5,7 +5,7 @@ head:
   - tag: meta
     attrs:
       property: og:image
-      content: https://clickin.github.io/stax-xml/og/converter/core-concepts.png
+      content: https://clickin.github.io/stax-xml/og/ko/converter/core-concepts.png
 slug: ko/v1.2/converter/core-concepts
 ---
 
@@ -27,7 +27,7 @@ const arraySchema = x.array(elementSchema, xpath);
 
 ### Fluent API 패턴
 
-모든 스키마 메서드는 **새 스키마 인스턴스를 반환**하여 API를 불변하고 체이닝 가능하게 만듭니다:
+모든 스키마 메서드는 **새 스키마 인스턴스를 반환**하여 API가 불변 상태를 유지하면서 체이닝될 수 있게 합니다:
 
 ```typescript
 const schema = x.number()
@@ -51,7 +51,7 @@ Converter는 다양한 사용 사례를 위한 여러 파싱 메서드를 제공
 
 ### 동기 파싱
 
-동기, 블로킹 파싱을 위해 `parseSync()` 사용:
+동기 블로킹 파싱에는 `parseSync()`를 사용합니다:
 
 ```typescript
 const schema = x.string().xpath('//title');

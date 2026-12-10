@@ -5,7 +5,7 @@ A StAX-style, pull-based XML parser and writer for JavaScript and TypeScript, de
 ## Goals
 
 - Keep memory usage low for large XML documents.
-- Parse XML that is larger than JavaScript's single-string comfort zone by consuming streams and byte batches.
+- Parse XML documents too large to hold as a single JavaScript string by consuming streams and byte batches.
 - Provide a StAX-style pull API so applications do not need to keep deep SAX state machines in user code.
 - Keep async work at I/O ingress boundaries. Once a byte batch has arrived, tokenization and event draining stay synchronous.
 - Stay portable across Node, Bun, browsers, and edge runtimes.
@@ -79,7 +79,7 @@ It compares the same JavaScript reader workload across Node and Bun when those r
 
 ## Guides
 
-- [Migrating from v0.x](https://clickin.github.io/stax-xml/guide/migration-v0/) maps older application code to the pure JavaScript 1.0 reader and writer surfaces.
+- [Migrating from v0.x](https://clickin.github.io/stax-xml/guide/migration-v0/) maps older application code to the current pure JavaScript readers, writers, and converter.
 - [Web Server Integration](https://clickin.github.io/stax-xml/guide/server-integration/) shows request streaming patterns for Express, Fastify, Hono, Next.js, Bun, and edge runtimes.
 
 ## License
