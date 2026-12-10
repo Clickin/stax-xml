@@ -249,6 +249,27 @@ export class TokenCursor {
     const colon = this.attributeColons[index]!;
     return this.buffer.slice(colon < 0 ? start : colon + 1, end);
   }
+  /** Qualified attribute name by index without materializing the attribute. */
+  attributeQualifiedName(index: number): string | undefined {
+    if (index < 0 || index >= this.currentAttributeCount) return undefined;
+    return this.buffer.slice(
+      this.attributeNameStarts[index]!,
+      this.attributeNameEnds[index]!,
+    );
+  }
+  /** Attribute prefix by index without materializing the attribute. */
+  attributePrefix(index: number): string | undefined {
+    if (index < 0 || index >= this.currentAttributeCount) return undefined;
+    const colon = this.attributeColons[index]!;
+    return colon < 0
+      ? ""
+      : this.buffer.slice(this.attributeNameStarts[index]!, colon);
+  }
+  /** Attribute namespace URI by index without materializing the attribute. */
+  attributeNamespaceURI(index: number): string | undefined {
+    if (index < 0 || index >= this.currentAttributeCount) return undefined;
+    return this.attributeNamespaceURIs[index]!;
+  }
   attributeValue(index: number): string | undefined {
     if (index < 0 || index >= this.currentAttributeCount) return undefined;
     const value = normalizeAttributeWhitespace(this.buffer.slice(
@@ -447,16 +468,30 @@ export class TokenCursor {
 
     while (cursor < length) {
       const code = this.buffer.charCodeAt(cursor);
-      if (isXmlWhitespace(code) || code === 47 || code === 62) break;
+      if (code < 128) {
+        const kind = ASCII_NAME_SCAN[code]!;
+        if (kind === NAME_SCAN_END) break;
+        if (
+          kind === NAME_SCAN_START ||
+          (kind === NAME_SCAN_PART && cursor !== nameStart)
+        ) {
+          if (code === 58) {
+            nameColon = cursor;
+            colonCount++;
+          }
+          cursor++;
+          continue;
+        }
+        throw new Error(
+          `Invalid XML name: ${scanInvalidName(this.buffer, nameStart)}`,
+        );
+      }
+      // Non-ASCII code units can never be ':' or a delimiter.
       const width = xmlNameCharWidth(this.buffer, cursor, cursor === nameStart);
       if (width === 0) {
         throw new Error(
           `Invalid XML name: ${scanInvalidName(this.buffer, nameStart)}`,
         );
-      }
-      if (code === 58) {
-        nameColon = cursor;
-        colonCount++;
       }
       cursor += width;
     }
@@ -502,13 +537,25 @@ export class TokenCursor {
       let attrColons = 0;
       while (cursor < length) {
         const attrCode = this.buffer.charCodeAt(cursor);
-        if (
-          isXmlWhitespace(attrCode) ||
-          attrCode === 61 ||
-          attrCode === 47 ||
-          attrCode === 62
-        )
-          break;
+        if (attrCode < 128) {
+          const kind = ASCII_NAME_SCAN[attrCode]!;
+          if (kind === NAME_SCAN_END || attrCode === 61) break;
+          if (
+            kind === NAME_SCAN_START ||
+            (kind === NAME_SCAN_PART && cursor !== attrStart)
+          ) {
+            if (attrCode === 58) {
+              attrColon = cursor;
+              attrColons++;
+            }
+            attrHash = hashCode(attrHash, attrCode);
+            cursor++;
+            continue;
+          }
+          throw new Error(
+            `Invalid XML name: ${scanInvalidName(this.buffer, attrStart)}`,
+          );
+        }
         const width = xmlNameCharWidth(
           this.buffer,
           cursor,
@@ -518,10 +565,6 @@ export class TokenCursor {
           throw new Error(
             `Invalid XML name: ${scanInvalidName(this.buffer, attrStart)}`,
           );
-        }
-        if (attrCode === 58) {
-          attrColon = cursor;
-          attrColons++;
         }
         attrHash = hashCode(attrHash, attrCode);
         if (width === 2)
@@ -1006,9 +1049,16 @@ export class TokenCursor {
     const boundary = this.buffer.indexOf("<", start);
     const outsideDocumentRoot =
       this.documentMode === "document" && this.stack.length === 0;
-    for (let index = start; index < this.buffer.length; index++) {
+    // Long spans first: a native char-class scan (compiled regex) beats the
+    // per-char ladder several-fold, and the inline loop below stays the
+    // authority for everything else — its inlined placement is load-bearing.
+    if (!outsideDocumentRoot && boundary - start >= NATIVE_TEXT_SCAN_MIN) {
+      const scanned = scanTextForBoundary(this.buffer, start);
+      if (scanned !== TEXT_SCAN_HAS_ENTITY) return scanned;
+    }
+    const limit = boundary < 0 ? this.buffer.length : boundary;
+    for (let index = start; index < limit; index++) {
       const code = this.buffer.charCodeAt(index);
-      if (code === 60) return index;
       if (outsideDocumentRoot && !isXmlWhitespace(code)) {
         throw new Error(
           "Character data is not allowed outside the root element.",
@@ -1045,9 +1095,11 @@ export class TokenCursor {
       if (lt >= 0 && (semi < 0 || semi > lt))
         throw new Error("Unterminated entity reference.");
       if (semi < 0) break;
-      decodeEntity(this.buffer.slice(index + 1, semi), this.customEntities);
+      if (!isPredefinedOrCharRef(this.buffer, index + 1, semi))
+        decodeEntity(this.buffer.slice(index + 1, semi), this.customEntities);
       index = semi;
     }
+    if (boundary >= 0) return boundary;
     if (this.final) {
       validateCharDataSpan(
         this.buffer,
@@ -1397,6 +1449,50 @@ function isXmlCodePoint(code: number): boolean {
   );
 }
 
+/**
+ * Allocation-free check for the five predefined entities and well-formed
+ * character references. Returns false for anything else (custom entities and
+ * errors), which callers route through decodeEntity for the exact behavior.
+ */
+function isPredefinedOrCharRef(text: string, start: number, end: number): boolean {
+  const length = end - start;
+  const first = text.charCodeAt(start);
+  if (first !== 35) {
+    if (length === 2)
+      return (
+        (first === 108 || first === 103) && text.charCodeAt(start + 1) === 116
+      );
+    if (length === 3)
+      return (
+        first === 97 &&
+        text.charCodeAt(start + 1) === 109 &&
+        text.charCodeAt(start + 2) === 112
+      );
+    if (length === 4)
+      return (
+        spanEqualsString(text, start, end, "quot") ||
+        spanEqualsString(text, start, end, "apos")
+      );
+    return false;
+  }
+  let index = start + 1;
+  const hex = text.charCodeAt(index) === 120;
+  if (hex) index++;
+  if (index >= end) return false;
+  let codePoint = 0;
+  for (; index < end; index++) {
+    const code = text.charCodeAt(index);
+    let digit: number;
+    if (code >= 48 && code <= 57) digit = code - 48;
+    else if (hex && code >= 97 && code <= 102) digit = code - 87;
+    else if (hex && code >= 65 && code <= 70) digit = code - 55;
+    else return false;
+    codePoint = codePoint * (hex ? 16 : 10) + digit;
+    if (codePoint > 0x10ffff) return false;
+  }
+  return isXmlCodePoint(codePoint);
+}
+
 function validateEntitiesSpan(
   text: string,
   start: number,
@@ -1467,6 +1563,50 @@ function findValidatedAttributeEnd(
   return end;
 }
 
+// Code units that need JS attention inside text: '&' starts an entity, ']'
+// can start "]]>", and everything outside the XML Char ranges (other control
+// chars, surrogates, 0xFFFE/0xFFFF) is invalid unless it is a surrogate pair.
+// irregexp (V8) / Yarr (JSC) compile this class into native range checks,
+// several times faster than the per-char JS ladder on long spans. '<'
+// terminates the scan at the span boundary. Spans shorter than
+// NATIVE_TEXT_SCAN_MIN keep the reference loop: exec()'s fixed cost dominates.
+const SUSPICIOUS_TEXT = /[&<\]]|[^\x09\x0a\x0d\x20-\uD7FF\uE000-\uFFFD]/g;
+const NATIVE_TEXT_SCAN_MIN = 128;
+
+/** Sentinel: the span contains '&' and the caller's inline loop must run. */
+const TEXT_SCAN_HAS_ENTITY = -2;
+
+/**
+ * Long-span scan, called only when a '<' boundary exists after `start`.
+ * Returns the '<' index, or TEXT_SCAN_HAS_ENTITY when an '&' comes first.
+ */
+function scanTextForBoundary(buffer: string, start: number): number {
+  SUSPICIOUS_TEXT.lastIndex = start;
+  for (;;) {
+    const match = SUSPICIOUS_TEXT.exec(buffer)!;
+    const index = match.index;
+    const code = match[0].charCodeAt(0);
+    if (code === 60) return index;
+    if (code === 38) return TEXT_SCAN_HAS_ENTITY;
+    if (code === 93) {
+      if (
+        buffer.charCodeAt(index + 1) === 93 &&
+        buffer.charCodeAt(index + 2) === 62
+      )
+        throw new Error("Character data cannot contain ]]>");
+      continue;
+    }
+    if (code >= 0xd800 && code <= 0xdbff) {
+      const low = buffer.charCodeAt(index + 1);
+      if (low >= 0xdc00 && low <= 0xdfff) {
+        SUSPICIOUS_TEXT.lastIndex = index + 2;
+        continue;
+      }
+    }
+    throw new Error("Invalid XML character.");
+  }
+}
+
 function validateCharDataSpan(
   text: string,
   start: number,
@@ -1478,6 +1618,30 @@ function validateCharDataSpan(
     throw new Error("Character data cannot contain ]]>");
   }
 }
+
+const NAME_SCAN_INVALID = 0;
+const NAME_SCAN_START = 1;
+const NAME_SCAN_PART = 2;
+const NAME_SCAN_END = 3;
+// ASCII classes for start-tag name scanning: NameStartChar, NameChar-only,
+// and the tag delimiters (XML whitespace, '/', '>') that end a name.
+const ASCII_NAME_SCAN = /* @__PURE__ */ (() => {
+  const table = new Uint8Array(128).fill(NAME_SCAN_INVALID);
+  for (let code = 65; code <= 90; code++) table[code] = NAME_SCAN_START;
+  for (let code = 97; code <= 122; code++) table[code] = NAME_SCAN_START;
+  table[58] = NAME_SCAN_START;
+  table[95] = NAME_SCAN_START;
+  for (let code = 48; code <= 57; code++) table[code] = NAME_SCAN_PART;
+  table[45] = NAME_SCAN_PART;
+  table[46] = NAME_SCAN_PART;
+  table[32] = NAME_SCAN_END;
+  table[9] = NAME_SCAN_END;
+  table[10] = NAME_SCAN_END;
+  table[13] = NAME_SCAN_END;
+  table[47] = NAME_SCAN_END;
+  table[62] = NAME_SCAN_END;
+  return table;
+})();
 
 function isXmlWhitespace(code: number): boolean {
   return code === 32 || code === 9 || code === 10 || code === 13;

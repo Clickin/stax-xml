@@ -16,7 +16,34 @@ export function assertXmlName(value: string, label: string): void {
   if (index === 0) throw new Error(`Invalid XML ${label}: ${value}`);
 }
 
+// ASCII name classes: 1 = NameStartChar, 2 = NameChar only, 0 = not a name char.
+const ASCII_NAME_CLASS = /* @__PURE__ */ (() => {
+  const table = new Uint8Array(128);
+  for (let code = 65; code <= 90; code++) table[code] = 1;
+  for (let code = 97; code <= 122; code++) table[code] = 1;
+  table[95] = 1;
+  table[58] = 1;
+  for (let code = 48; code <= 57; code++) table[code] = 2;
+  table[45] = 2;
+  table[46] = 2;
+  return table;
+})();
+
 export function assertXmlNCName(value: string, label: string): void {
+  const length = value.length;
+  let index = 0;
+  for (; index < length; index++) {
+    const code = value.charCodeAt(index);
+    if (code >= 128) break;
+    const kind = ASCII_NAME_CLASS[code]!;
+    if (kind === 0 || code === 58 || (index === 0 && kind !== 1)) {
+      throw new Error(`Invalid XML ${label}: ${value}`);
+    }
+  }
+  if (index === length) {
+    if (length === 0) throw new Error(`Invalid XML ${label}: ${value}`);
+    return;
+  }
   assertXmlName(value, label);
   if (value.includes(':')) throw new Error(`Invalid XML ${label}: ${value}`);
 }
@@ -48,6 +75,58 @@ export function assertXmlChars(value: string, label: string): void {
     }
     if (code > 0xffff) index++;
   }
+}
+
+const ASCII_ESCAPE_CLASS = /* @__PURE__ */ (() => {
+  // 0 = copy, 1 = escape, 2 = invalid XML character
+  const table = new Uint8Array(128);
+  for (let code = 0; code < 32; code++) table[code] = 2;
+  table[9] = 0;
+  table[10] = 0;
+  table[13] = 0;
+  table[38] = 1;
+  table[60] = 1;
+  table[62] = 1;
+  table[34] = 1;
+  table[39] = 1;
+  return table;
+})();
+
+/**
+ * Validate XML 1.0 characters and apply the five predefined entity escapes in one pass.
+ * Returns the input string itself when no escape is needed.
+ */
+export function validateAndEscapeXml(value: string, label: string): string {
+  const length = value.length;
+  let out = '';
+  let last = 0;
+  for (let index = 0; index < length; index++) {
+    const code = value.charCodeAt(index);
+    if (code < 128) {
+      const kind = ASCII_ESCAPE_CLASS[code]!;
+      if (kind === 0) continue;
+      if (kind === 2) throw new Error(`Invalid XML character in ${label}.`);
+      out += value.slice(last, index) + (
+        code === 38 ? '&amp;' : code === 60 ? '&lt;' : code === 62 ? '&gt;' : code === 34 ? '&quot;' : '&apos;'
+      );
+      last = index + 1;
+      continue;
+    }
+    if (code < 0xd800) continue;
+    if (code <= 0xdbff) {
+      const low = value.charCodeAt(index + 1);
+      if (low >= 0xdc00 && low <= 0xdfff) {
+        index++;
+        continue;
+      }
+      throw new Error(`Invalid XML character in ${label}.`);
+    }
+    if (code <= 0xdfff || code === 0xfffe || code === 0xffff) {
+      throw new Error(`Invalid XML character in ${label}.`);
+    }
+  }
+  if (last === 0) return value;
+  return out + value.slice(last);
 }
 
 export function assertNamespaceBinding(prefix: string, uri: string): void {

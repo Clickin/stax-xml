@@ -1,6 +1,7 @@
 import {
   assertNamespaceBinding,
   assertXmlChars,
+  validateAndEscapeXml,
   assertXmlNCName,
   assertXmlName,
   assertXmlVersion,
@@ -53,7 +54,7 @@ export class WriterCore {
   private undoStarts: number[] = [];
   private undoPrefixes: string[] = [];
   private undoPrevious: Array<string | undefined> = [];
-  private attributes: Array<Set<string>> = [];
+  private attributes: Array<Set<string> | undefined> = [];
   // Expanded names validate writeEvent END_ELEMENT events; elements separately
   // stores the qualified names needed to serialize closing tags for both APIs.
   private eventElements: Array<{ localName: string; namespaceURI: string }> =
@@ -154,6 +155,16 @@ export class WriterCore {
   }
   writeStartElement(localName: string, options?: WriteElementOptions): void {
     this.assertWritable("writeStartElement");
+    if (
+      options === undefined ||
+      (!options.prefix &&
+        options.uri === undefined &&
+        options.attributes === undefined &&
+        options.comment === undefined)
+    ) {
+      this.writeSimpleStartElement(localName, options?.selfClosing ?? false);
+      return;
+    }
     const selfClosing = options?.selfClosing ?? false;
     const plan = planStartElement(
       localName,
@@ -196,7 +207,9 @@ export class WriterCore {
     this.elements.push(plan.qualifiedName);
     this.elementPrefixes.push(plan.prefix);
     this.textContent.push(false);
-    this.attributes.push(plan.attributeNames);
+    this.attributes.push(
+      plan.attributeNames.size ? plan.attributeNames : undefined,
+    );
     this.undoStarts.push(undoStart);
     this.state = State.START_ELEMENT_OPEN;
     this.indentLevel++;
@@ -225,10 +238,10 @@ export class WriterCore {
           `Namespace prefix '${prefix}' is not defined for attribute '${localName}'`,
         );
     }
-    assertXmlChars(value, "attribute value");
+    const escaped = this.validateAndEscape(value, "attribute value");
     const name = prefix ? `${prefix}:${localName}` : localName;
-    reserveExpandedAttribute(this.attributes.at(-1)!, uri, localName, name);
-    this.write(` ${name}="${this.escape(value)}"`);
+    reserveExpandedAttribute(this.currentAttributeNames(), uri, localName, name);
+    this.write(` ${name}="${escaped}"`);
   }
   writeNamespace(prefix: string, uri: string): void {
     if (this.state !== State.START_ELEMENT_OPEN)
@@ -237,7 +250,7 @@ export class WriterCore {
       );
     assertNamespaceBinding(prefix, uri);
     reserveExpandedAttribute(
-      this.attributes.at(-1)!,
+      this.currentAttributeNames(),
       XMLNS_NAMESPACE_URI,
       prefix || "xmlns",
       prefix ? `xmlns:${prefix}` : "xmlns",
@@ -251,9 +264,9 @@ export class WriterCore {
   }
   writeCharacters(text: string): void {
     this.assertWritable("writeCharacters");
-    assertXmlChars(text, "character data");
+    const escaped = this.validateAndEscape(text, "character data");
     this.closeStart();
-    this.write(this.escape(text));
+    this.write(escaped);
     this.state = State.IN_ELEMENT;
     if (this.textContent.length)
       this.textContent[this.textContent.length - 1] = true;
@@ -434,6 +447,30 @@ export class WriterCore {
     this.state = State.AFTER_ELEMENT;
     this.newline();
   }
+  private writeSimpleStartElement(localName: string, selfClosing: boolean): void {
+    assertXmlNCName(localName, "element name");
+    this.seenRoot = true;
+    this.closeStart();
+    this.writeIndent();
+    if (selfClosing) {
+      this.write(`<${localName}/>`);
+      this.state = State.AFTER_ELEMENT;
+      if (this.options.prettyPrint) this.needsIndent = true;
+      return;
+    }
+    this.write(`<${localName}`);
+    this.elements.push(localName);
+    this.elementPrefixes.push("");
+    this.textContent.push(false);
+    this.attributes.push(undefined);
+    this.undoStarts.push(this.undoPrefixes.length);
+    this.state = State.START_ELEMENT_OPEN;
+    this.indentLevel++;
+  }
+  private currentAttributeNames(): Set<string> {
+    const index = this.attributes.length - 1;
+    return (this.attributes[index] ??= new Set<string>());
+  }
   private write(chunk: string): void {
     if (!this.emit) {
       this.chunks.push(chunk);
@@ -506,6 +543,12 @@ export class WriterCore {
       if (previous === undefined) this.namespaces.delete(prefix);
       else this.namespaces.set(prefix, previous);
     }
+  }
+  private validateAndEscape(text: string, label: string): string {
+    if (!this.customPattern && this.options.autoEncodeEntities)
+      return validateAndEscapeXml(text, label);
+    assertXmlChars(text, label);
+    return this.escape(text);
   }
   private escape(text: string): string {
     if (!text || !this.options.autoEncodeEntities) return text;

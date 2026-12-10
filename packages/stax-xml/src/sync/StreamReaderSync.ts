@@ -124,7 +124,7 @@ export class StreamReaderSync {
   }
   /** Return an attribute's qualified name by zero-based index. */
   attributeName(index: number): string | undefined {
-    return this.cursor.attribute(index)?.name;
+    return this.cursor.attributeQualifiedName(index);
   }
   /** Return an attribute's local name by zero-based index. */
   attributeLocalName(index: number): string | undefined {
@@ -132,11 +132,11 @@ export class StreamReaderSync {
   }
   /** Return an attribute's namespace prefix by zero-based index. */
   attributePrefix(index: number): string | undefined {
-    return this.cursor.attribute(index)?.prefix;
+    return this.cursor.attributePrefix(index);
   }
   /** Return an attribute's namespace URI by zero-based index. */
   attributeNamespaceURI(index: number): string | undefined {
-    return this.cursor.attribute(index)?.namespaceURI;
+    return this.cursor.attributeNamespaceURI(index);
   }
   /** Return an attribute value by index, qualified name, or namespace URI plus local name. */
   attributeValue(

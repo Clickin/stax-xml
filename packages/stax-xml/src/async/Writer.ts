@@ -66,105 +66,187 @@ export class Writer {
     else this.writer = (output as WritableStream<Uint8Array>).getWriter();
   }
 
-  private async run(operation: () => void): Promise<void> {
-    try {
-      operation();
-    } catch (error) {
-      this.pendingText = "";
-      throw error;
-    }
+  /**
+   * Move text produced by a synchronous core call into the output buffer.
+   * When it fits below the flush threshold no await is needed, so the common
+   * per-call path resolves without an extra async frame.
+   */
+  private commitPending(): Promise<this> {
     const text = this.pendingText;
     this.pendingText = "";
-    try {
-      await this.writeToBuffer(text);
-    } catch (error) {
-      this.pendingText = "";
-      this.core.fail();
-      throw error;
+    if (!text || this.bufferSync(text)) return Promise.resolve(this);
+    return this.writeToBuffer(text).then(
+      () => this,
+      (error: unknown) => {
+        this.pendingText = "";
+        this.core.fail();
+        throw error;
+      },
+    );
+  }
+  private bufferSync(text: string): boolean {
+    const limit = this.enableAutoFlush ? this.flushThreshold : this.bufferSize;
+    if (this.textSink) {
+      if (this.textBuffer.length + text.length >= limit) return false;
+      this.textBuffer += text;
+      this.bufferPosition = this.textBuffer.length;
+      return true;
     }
+    // UTF-8 needs at most 3 bytes per UTF-16 code unit.
+    if (this.bufferPosition + text.length * 3 >= limit) return false;
+    this.bufferPosition += this.encoder.encodeInto(
+      text,
+      this.buffer.subarray(this.bufferPosition),
+    ).written;
+    return true;
   }
   /** Write an XML declaration. */
-  public async writeStartDocument(
+  public writeStartDocument(
     version: "1.0" = "1.0",
     encoding?: string,
     standalone?: boolean,
   ): Promise<this> {
-    await this.run(() =>
-      this.core.writeStartDocument(version, encoding, standalone),
-    );
-    return this;
+    try {
+      this.core.writeStartDocument(version, encoding, standalone);
+    } catch (error) {
+      this.pendingText = "";
+      return Promise.reject(error);
+    }
+    return this.commitPending();
   }
   /** Open an element. */
-  public async writeStartElement(
+  public writeStartElement(
     localName: string,
     options?: WriteElementOptions,
   ): Promise<this> {
-    await this.run(() => this.core.writeStartElement(localName, options));
-    return this;
+    try {
+      this.core.writeStartElement(localName, options);
+    } catch (error) {
+      this.pendingText = "";
+      return Promise.reject(error);
+    }
+    return this.commitPending();
   }
   /** Close the current element. */
-  public async writeEndElement(): Promise<this> {
-    await this.run(() => this.core.writeEndElement());
-    return this;
+  public writeEndElement(): Promise<this> {
+    try {
+      this.core.writeEndElement();
+    } catch (error) {
+      this.pendingText = "";
+      return Promise.reject(error);
+    }
+    return this.commitPending();
   }
   /** Write escaped character data. */
-  public async writeCharacters(text: string): Promise<this> {
-    await this.run(() => this.core.writeCharacters(text));
-    return this;
+  public writeCharacters(text: string): Promise<this> {
+    try {
+      this.core.writeCharacters(text);
+    } catch (error) {
+      this.pendingText = "";
+      return Promise.reject(error);
+    }
+    return this.commitPending();
   }
   /** Write a CDATA section. */
-  public async writeCData(cdata: string): Promise<this> {
-    await this.run(() => this.core.writeCData(cdata));
-    return this;
+  public writeCData(cdata: string): Promise<this> {
+    try {
+      this.core.writeCData(cdata);
+    } catch (error) {
+      this.pendingText = "";
+      return Promise.reject(error);
+    }
+    return this.commitPending();
   }
   /** Add an attribute to the open start tag. */
-  public async writeAttribute(
+  public writeAttribute(
     localName: string,
     value: string,
     prefix?: string,
   ): Promise<this> {
-    await this.run(() => this.core.writeAttribute(localName, value, prefix));
-    return this;
+    try {
+      this.core.writeAttribute(localName, value, prefix);
+    } catch (error) {
+      this.pendingText = "";
+      return Promise.reject(error);
+    }
+    return this.commitPending();
   }
   /** Add a namespace declaration to the open start tag. */
-  public async writeNamespace(prefix: string, uri: string): Promise<this> {
-    await this.run(() => this.core.writeNamespace(prefix, uri));
-    return this;
+  public writeNamespace(prefix: string, uri: string): Promise<this> {
+    try {
+      this.core.writeNamespace(prefix, uri);
+    } catch (error) {
+      this.pendingText = "";
+      return Promise.reject(error);
+    }
+    return this.commitPending();
   }
   /** Write an XML comment. */
-  public async writeComment(comment: string): Promise<this> {
-    await this.run(() => this.core.writeComment(comment));
-    return this;
+  public writeComment(comment: string): Promise<this> {
+    try {
+      this.core.writeComment(comment);
+    } catch (error) {
+      this.pendingText = "";
+      return Promise.reject(error);
+    }
+    return this.commitPending();
   }
   /** Write a processing instruction. */
-  public async writeProcessingInstruction(
+  public writeProcessingInstruction(
     target: string,
     data?: string,
   ): Promise<this> {
-    await this.run(() => this.core.writeProcessingInstruction(target, data));
-    return this;
+    try {
+      this.core.writeProcessingInstruction(target, data);
+    } catch (error) {
+      this.pendingText = "";
+      return Promise.reject(error);
+    }
+    return this.commitPending();
   }
   /** Write a document type declaration. */
-  public async writeDTD(value: string): Promise<this> {
-    await this.run(() => this.core.writeDTD(value));
-    return this;
+  public writeDTD(value: string): Promise<this> {
+    try {
+      this.core.writeDTD(value);
+    } catch (error) {
+      this.pendingText = "";
+      return Promise.reject(error);
+    }
+    return this.commitPending();
   }
   /** Write one standard materialized XML event. */
-  public async writeEvent(event: AnyXmlEvent): Promise<this> {
-    if (event.type === "END_DOCUMENT") await this.writeEndDocument();
-    else await this.run(() => this.core.writeEvent(event));
-    return this;
+  public writeEvent(event: AnyXmlEvent): Promise<this> {
+    try {
+      if (event.type === "END_DOCUMENT")
+        return this.writeEndDocument().then(() => this);
+      this.core.writeEvent(event);
+    } catch (error) {
+      this.pendingText = "";
+      return Promise.reject(error);
+    }
+    return this.commitPending();
   }
   /** Write trusted XML text without escaping. */
-  public async writeRaw(xml: string): Promise<this> {
-    await this.run(() => this.core.writeRaw(xml));
-    return this;
+  public writeRaw(xml: string): Promise<this> {
+    try {
+      this.core.writeRaw(xml);
+    } catch (error) {
+      this.pendingText = "";
+      return Promise.reject(error);
+    }
+    return this.commitPending();
   }
 
   /** Finish the XML document and close the output. */
   public async writeEndDocument(): Promise<void> {
     if (this.core.closed || this.core.failed) return;
-    await this.run(() => this.core.writeEndDocument());
+    try {
+      this.core.writeEndDocument();
+    } catch (error) {
+      this.pendingText = "";
+      throw error;
+    }
+    await this.commitPending();
     await this.flushBuffer();
     try {
       if (this.textSink) {
@@ -194,15 +276,11 @@ export class Writer {
   }
 
   private async writeToBuffer(text: string): Promise<void> {
-    if (!text) return;
     if (this.textSink) {
+      // bufferSync already took every chunk that stays below the limit.
       this.textBuffer += text;
       this.bufferPosition = this.textBuffer.length;
-      if (
-        this.bufferPosition >=
-        (this.enableAutoFlush ? this.flushThreshold : this.bufferSize)
-      )
-        await this.flushBuffer();
+      await this.flushBuffer();
       return;
     }
     let offset = 0;
@@ -215,7 +293,7 @@ export class Writer {
       );
       if (!written) {
         await this.flushBuffer();
-        const codePoint = Array.from(source)[0]!;
+        const codePoint = String.fromCodePoint(source.codePointAt(0)!);
         await this.writeBytes(this.encoder.encode(codePoint));
         offset += codePoint.length;
         continue;

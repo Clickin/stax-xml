@@ -176,6 +176,12 @@ export class WriterSyncSink extends WriterSync {
   }
   protected override _emit(chunk: string): void {
     try {
+      if (chunk.length < this.bufferSize - this.buffer.length) {
+        this.buffer += chunk;
+        if (this.enableAutoFlush && this.buffer.length >= this.flushThreshold)
+          this.flushBuffer();
+        return;
+      }
       let remaining = chunk;
       while (remaining) {
         if (!this.buffer && remaining.length >= this.bufferSize) {

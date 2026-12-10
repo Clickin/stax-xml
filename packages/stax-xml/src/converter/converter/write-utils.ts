@@ -51,15 +51,16 @@ export function nestedWriteOptions(
   rootElement: string | undefined,
   config?: XmlElementWriteConfig
 ): XmlWriteOptions {
+  // Assign the internal symbols instead of deleting them so the options object
+  // keeps a stable fast-properties shape on the per-field write path.
   const nested: InternalWriteOptions = {
     ...options,
     writer,
     rootElement,
-    includeDeclaration: false
+    includeDeclaration: false,
+    [OWN_WRITE_CONFIG]: undefined,
+    [ROOT_WRITE_CONFIG]: config
   };
-  delete nested[OWN_WRITE_CONFIG];
-  if (config) nested[ROOT_WRITE_CONFIG] = config;
-  else delete nested[ROOT_WRITE_CONFIG];
   return nested;
 }
 

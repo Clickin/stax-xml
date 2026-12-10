@@ -39,6 +39,8 @@ export default defineConfig({
       "test/xml-validation-coverage.test.ts",
       "test/io-coverage.test.ts",
       "test/event-writer.test.ts",
+      "test/writer-poc-fast-paths.test.ts",
+      "test/review-poc-coverage.test.ts",
       "test/writeoptions.test.ts",
     ],
     globals: true,

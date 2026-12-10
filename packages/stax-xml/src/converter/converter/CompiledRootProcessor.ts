@@ -92,7 +92,7 @@ type RuntimeState = {
   arraysByPlanDepth: Array<DepthActive<ArrayState> | undefined>;
   captures: CaptureState[];
   positionScopes?: Array<Map<string, number>>;
-  currentAttributes?: Record<string, string>;
+  currentAttributes?: ReadonlyMap<string, { value: string }>;
   currentTokenCursor?: TokenCursor;
   attributeLookupCount: number;
   attributeLookupCache?: Record<string, string | undefined>;
@@ -298,12 +298,7 @@ export class CompiledRootProcessor {
       runtime.elementStack.push(event.name);
       recordElementPosition(runtime);
       runtime.currentAttributes = runtime.plan.eventFilter.includeAttributes
-        ? Object.fromEntries(
-            Array.from(event.attributes ?? [], ([name, attribute]) => [
-              name,
-              attribute.value,
-            ]),
-          )
+        ? event.attributes
         : undefined;
       runtime.attributeLookupCount = 0;
       runtime.attributeLookupCache = undefined;
@@ -1753,6 +1748,10 @@ function irSlot(runtime: RuntimeState, slot: number) {
   return resolved;
 }
 
+// Elements with this many attributes or fewer are scanned directly on each
+// lookup instead of building a per-element name→value cache object.
+const SMALL_ATTRIBUTE_SCAN_LIMIT = 8;
+
 function currentAttributeValue(
   runtime: RuntimeState,
   name: string,
@@ -1761,7 +1760,10 @@ function currentAttributeValue(
   if (tokenCursor) {
     const cache = runtime.attributeLookupCache;
     if (cache) return cache[name];
-    if (++runtime.attributeLookupCount > 1) {
+    if (
+      ++runtime.attributeLookupCount > 1 &&
+      tokenCursor.attributeCount() > SMALL_ATTRIBUTE_SCAN_LIMIT
+    ) {
       const indexed: Record<string, string | undefined> = Object.create(null);
       for (let index = 0; index < tokenCursor.attributeCount(); index++) {
         const attribute = tokenCursor.attribute(index)!;
@@ -1772,7 +1774,7 @@ function currentAttributeValue(
     }
     return tokenCursor.attribute(name)?.value;
   }
-  return runtime.currentAttributes?.[name];
+  return runtime.currentAttributes?.get(name)?.value;
 }
 
 function setOwn(

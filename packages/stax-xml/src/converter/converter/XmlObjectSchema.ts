@@ -90,8 +90,9 @@ export class XmlObjectSchema<T extends XmlObjectShape> extends XmlSchema<
     const ownElement = !isInjected ? ownConfig?.element : undefined;
     const rootConfig =
       getRootWriteConfig(options) ?? (ownElement ? undefined : ownConfig);
-    const rootAttributes = this._collectAttributes(data);
-    const hasContent = this._hasElementContent(data);
+    const fields = this._classifyFields(data);
+    const rootAttributes = fields.attributes;
+    const hasContent = fields.elements.length > 0;
 
     if (
       !isInjected &&
@@ -135,7 +136,7 @@ export class XmlObjectSchema<T extends XmlObjectShape> extends XmlSchema<
       );
     } else if (
       !options?.rootElement &&
-      Object.keys(rootAttributes).length > 0
+      fields.hasAttributes
     ) {
       throw new Error(
         "Object attributes require a root or containing element.",
@@ -143,19 +144,8 @@ export class XmlObjectSchema<T extends XmlObjectShape> extends XmlSchema<
     }
 
     if (!ownSelfClosing) {
-      for (const [key, schema] of Object.entries(this.shape)) {
-        const value = (data as Record<string, unknown>)[key];
-        if (value === undefined || value === null) {
-          continue; // Skip undefined/null values
-        }
-
-        const fieldConfig = getWriteConfig(schema);
-
-        // Skip if this field is an attribute (already written)
-        if (fieldConfig?.asAttribute) {
-          continue;
-        }
-
+      for (const field of fields.elements) {
+        const { key, schema, value, config: fieldConfig } = field;
         const elementName = fieldConfig?.element || key;
 
         schema._writeSync(
@@ -212,8 +202,9 @@ export class XmlObjectSchema<T extends XmlObjectShape> extends XmlSchema<
     const ownElement = !isInjected ? ownConfig?.element : undefined;
     const rootConfig =
       getRootWriteConfig(options) ?? (ownElement ? undefined : ownConfig);
-    const rootAttributes = this._collectAttributes(data);
-    const hasContent = this._hasElementContent(data);
+    const fields = this._classifyFields(data);
+    const rootAttributes = fields.attributes;
+    const hasContent = fields.elements.length > 0;
 
     if (
       !isInjected &&
@@ -257,7 +248,7 @@ export class XmlObjectSchema<T extends XmlObjectShape> extends XmlSchema<
       );
     } else if (
       !options?.rootElement &&
-      Object.keys(rootAttributes).length > 0
+      fields.hasAttributes
     ) {
       throw new Error(
         "Object attributes require a root or containing element.",
@@ -265,19 +256,8 @@ export class XmlObjectSchema<T extends XmlObjectShape> extends XmlSchema<
     }
 
     if (!ownSelfClosing) {
-      for (const [key, schema] of Object.entries(this.shape)) {
-        const value = (data as Record<string, unknown>)[key];
-        if (value === undefined || value === null) {
-          continue; // Skip undefined/null values
-        }
-
-        const fieldConfig = getWriteConfig(schema);
-
-        // Skip if this field is an attribute (already written)
-        if (fieldConfig?.asAttribute) {
-          continue;
-        }
-
+      for (const field of fields.elements) {
+        const { key, schema, value, config: fieldConfig } = field;
         const elementName = fieldConfig?.element || key;
 
         await schema._write(
@@ -301,15 +281,35 @@ export class XmlObjectSchema<T extends XmlObjectShape> extends XmlSchema<
     }
   }
 
-  private _collectAttributes(
-    data: InferObjectOutput<T>,
-  ): Record<string, string | AttributeInfo> {
+  /** Classify fields in one pass: attribute values plus element fields with content. */
+  private _classifyFields(data: InferObjectOutput<T>): {
+    attributes: Record<string, string | AttributeInfo>;
+    hasAttributes: boolean;
+    elements: Array<{
+      key: string;
+      schema: XmlSchema<unknown, unknown>;
+      value: unknown;
+      config: ReturnType<typeof getWriteConfig>;
+    }>;
+  } {
     const attributes: Record<string, string | AttributeInfo> = {};
-    for (const [key, schema] of Object.entries(this.shape)) {
-      const config = getWriteConfig(schema);
-      if (!config?.asAttribute) continue;
+    let hasAttributes = false;
+    const elements: Array<{
+      key: string;
+      schema: XmlSchema<unknown, unknown>;
+      value: unknown;
+      config: ReturnType<typeof getWriteConfig>;
+    }> = [];
+    const shape = this.shape;
+    for (const key of Object.keys(shape)) {
+      const schema = shape[key]!;
       const value = (data as Record<string, unknown>)[key];
       if (value === undefined || value === null) continue;
+      const config = getWriteConfig(schema);
+      if (!config?.asAttribute) {
+        elements.push({ key, schema, value, config });
+        continue;
+      }
       if (config.namespace && !config.namespace.prefix) {
         throw new Error(
           `Namespaced attribute '${config.asAttribute}' requires a prefix.`,
@@ -322,18 +322,8 @@ export class XmlObjectSchema<T extends XmlObjectShape> extends XmlSchema<
             uri: config.namespace.uri,
           }
         : String(value);
+      hasAttributes = true;
     }
-    return attributes;
-  }
-
-  private _hasElementContent(data: InferObjectOutput<T>): boolean {
-    return Object.entries(this.shape).some(([key, schema]) => {
-      const value = (data as Record<string, unknown>)[key];
-      return (
-        value !== undefined &&
-        value !== null &&
-        !getWriteConfig(schema)?.asAttribute
-      );
-    });
+    return { attributes, hasAttributes, elements };
   }
 }

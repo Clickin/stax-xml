@@ -107,17 +107,15 @@ export class XmlArraySchema<
       );
     }
 
-    if (!ownSelfClosing) {
+    if (!ownSelfClosing && data.length > 0) {
+      const itemOptions = nestedWriteOptions(
+        options,
+        writer,
+        elementConfig!.element,
+        elementConfig,
+      );
       for (const item of data) {
-        this.element._writeSync(
-          item as T["_output"],
-          nestedWriteOptions(
-            options,
-            writer,
-            elementConfig!.element,
-            elementConfig,
-          ),
-        );
+        this.element._writeSync(item as T["_output"], itemOptions);
       }
     }
 
@@ -212,18 +210,15 @@ export class XmlArraySchema<
       );
     }
 
-    if (!ownSelfClosing) {
+    if (!ownSelfClosing && data.length > 0) {
+      const itemOptions = nestedWriteOptions(
+        options,
+        writer,
+        elementConfig!.element,
+        elementConfig,
+      );
       for (const item of data) {
-        await this.element._write(
-          item as T["_output"],
-          stream,
-          nestedWriteOptions(
-            options,
-            writer,
-            elementConfig!.element,
-            elementConfig,
-          ),
-        );
+        await this.element._write(item as T["_output"], stream, itemOptions);
       }
     }
 
